@@ -1,11 +1,23 @@
 /* =========================================================================
    【頂部設定區】正式版已設為 false（隱藏「直接試開」按鈕）
    ========================================================================= */
-const DEMO_MODE = false;
+const DEMO_MODE = true;
 const MY_BIRTHDAY = 20050812;
 
 /* =========================================================================
-   六位專屬朋友資料（上方願望樹：5 位女孩；下方海面：黃文澔）
+   【音量控制中心】想調整《暖暖》、海浪聲、海風聲或互動音效的大小，改這裡即可！
+   ========================================================================= */
+const AUDIO_VOLUME = {
+  bgm: 0.35,       // 梁靜茹《暖暖》背景音樂音量（範圍 0.0 ~ 1.0，建議 0.35 ~ 0.55）
+  waveMin: 0.30,   // 海浪退潮時的最小音量（建議 0.15 ~ 0.60）
+  waveMax: 0.68,   // 海浪拍岸時的最大音量（建議 0.40 ~ 1.00）
+  windMin: 0.22,   // 海風輕拂時的最小音量（建議 0.10 ~ 0.50）
+  windMax: 0.48,   // 海風吹起時的最大音量（建議 0.30 ~ 0.90）
+  sfxMaster: 1.5,  // 倒數、煙火、拆禮物、搖籤等互動音效總音量
+};
+
+/* =========================================================================
+   六位專屬朋友資料（上方海邊願望樹叢：5 位女孩；下方海面：黃文澔）
    ========================================================================= */
 const FRIENDS_DATA = [
   {
@@ -228,12 +240,18 @@ const BONUS_LOTS = [
   { kw: "平安喜樂", txt: "吃得香、睡得好、煩惱全消，就是 2027 年最棒的超級大吉！", item: "小羊抱枕", color: "珊瑚暖橘" }
 ];
 
+// 沙灘小羊隨機祝福池（點擊保證切換不同句，且左右兩隻絕不重複）
 const SHEEP_LINES = [
   "咩～2027 羊年平安！",
   "羊羊得意，好運滿滿",
   "願你每天都睡得香甜",
   "2027 一切順利，財運旺！",
-  "海風吹來滿滿的祝福"
+  "海風吹來滿滿的祝福",
+  "三陽開泰，煩惱退散！",
+  "新的一年吉羊護體～",
+  "今天也要開開心心喔！",
+  "綿綿福氣全送給你",
+  "2027 心想事成，好運連連"
 ];
 
 /* =========================================================================
@@ -324,7 +342,7 @@ function showToast(msg, iconName = "ph:sparkle-fill") {
 }
 
 /* =========================================================================
-   高音量防破音音效引擎：主輸出壓縮器 + 震撼倒數煙火 + 清晰海浪海風 + 暖暖 BGM
+   音效引擎：清晰海浪＋海風混音 + 《暖暖》無限循環重播 + 互動音效
    ========================================================================= */
 let audioCtx = null;
 let masterBus = null;
@@ -332,6 +350,13 @@ let audioStarted = false;
 let fallbackBgmTimer = null;
 let ambientStarted = false;
 const bgmAudio = document.getElementById("bgmAudio");
+
+// 雙重確保《暖暖》播完後無縫繼續重播
+bgmAudio.loop = true;
+bgmAudio.addEventListener("ended", () => {
+  bgmAudio.currentTime = 0;
+  bgmAudio.play().catch(() => {});
+});
 
 function ensureAudioCtx() {
   if (!audioCtx) {
@@ -346,7 +371,7 @@ function ensureAudioCtx() {
       comp.release.value = 0.14;
 
       masterBus = audioCtx.createGain();
-      masterBus.gain.value = 1.5;
+      masterBus.gain.value = AUDIO_VOLUME.sfxMaster;
       masterBus.connect(comp);
       comp.connect(audioCtx.destination);
     }
@@ -361,12 +386,25 @@ function getOut() {
   return masterBus || (audioCtx ? audioCtx.destination : null);
 }
 
+function normalizeBuffer(data, targetPeak = 0.85) {
+  let maxAbs = 0;
+  for (let i = 0; i < data.length; i++) {
+    const a = Math.abs(data[i]);
+    if (a > maxAbs) maxAbs = a;
+  }
+  if (maxAbs > 0) {
+    const scale = targetPeak / maxAbs;
+    for (let i = 0; i < data.length; i++) data[i] *= scale;
+  }
+}
+
 function startWarmAudioExperience() {
   ensureAudioCtx();
   if (!audioStarted) {
     audioStarted = true;
     startOceanWavesAndBreeze();
-    bgmAudio.volume = 0.95;
+    bgmAudio.loop = true;
+    bgmAudio.volume = AUDIO_VOLUME.bgm;
 
     let fallbackTriggered = false;
     const triggerFallback = () => {
@@ -393,35 +431,74 @@ function startOceanWavesAndBreeze() {
   if (ambientStarted || !audioCtx) return;
   ambientStarted = true;
   try {
-    // 海浪拍岸聲
+    // 獨立環境音壓縮保護，避免大音量破音
+    const ambientComp = audioCtx.createDynamicsCompressor();
+    ambientComp.threshold.value = -8;
+    ambientComp.knee.value = 12;
+    ambientComp.ratio.value = 4;
+    ambientComp.connect(audioCtx.destination);
+
+    // 1A. 海浪低頻湧動層（Brown Noise，已正規化）
     const waveLen = audioCtx.sampleRate * 4;
     const waveBuf = audioCtx.createBuffer(1, waveLen, audioCtx.sampleRate);
     const wData = waveBuf.getChannelData(0);
     let lastOut = 0;
     for (let i = 0; i < waveLen; i++) {
       const white = Math.random() * 2 - 1;
-      wData[i] = (lastOut + 0.024 * white) / 1.024;
+      wData[i] = (lastOut + 0.028 * white) / 1.028;
       lastOut = wData[i];
-      wData[i] *= 3.2;
     }
+    normalizeBuffer(wData, 0.88);
+
     const waveSrc = audioCtx.createBufferSource();
     waveSrc.buffer = waveBuf;
     waveSrc.loop = true;
 
     const waveFilter = audioCtx.createBiquadFilter();
     waveFilter.type = "lowpass";
-    waveFilter.Q.value = 0.85;
-    waveFilter.frequency.value = 340;
+    waveFilter.Q.value = 0.7;
+    waveFilter.frequency.value = 420;
 
     const waveGain = audioCtx.createGain();
-    waveGain.gain.value = 0.14;
+    waveGain.gain.value = AUDIO_VOLUME.waveMin;
 
     waveSrc.connect(waveFilter);
     waveFilter.connect(waveGain);
-    waveGain.connect(audioCtx.destination);
+    waveGain.connect(ambientComp);
     waveSrc.start();
 
-    // 海岸微風聲
+    // 1B. 海浪拍岸浪花沙沙層（讓手機喇叭在播放《暖暖》時也清楚聽見浪聲）
+    const surfLen = audioCtx.sampleRate * 4;
+    const surfBuf = audioCtx.createBuffer(1, surfLen, audioCtx.sampleRate);
+    const sData = surfBuf.getChannelData(0);
+    let sb0 = 0, sb1 = 0, sb2 = 0;
+    for (let i = 0; i < surfLen; i++) {
+      const white = Math.random() * 2 - 1;
+      sb0 = 0.997 * sb0 + white * 0.099;
+      sb1 = 0.963 * sb1 + white * 0.296;
+      sb2 = 0.570 * sb2 + white * 1.052;
+      sData[i] = sb0 + sb1 + sb2 + white * 0.25;
+    }
+    normalizeBuffer(sData, 0.8);
+
+    const surfSrc = audioCtx.createBufferSource();
+    surfSrc.buffer = surfBuf;
+    surfSrc.loop = true;
+
+    const surfFilter = audioCtx.createBiquadFilter();
+    surfFilter.type = "bandpass";
+    surfFilter.Q.value = 0.65;
+    surfFilter.frequency.value = 1150;
+
+    const surfGain = audioCtx.createGain();
+    surfGain.gain.value = AUDIO_VOLUME.waveMin * 0.32;
+
+    surfSrc.connect(surfFilter);
+    surfFilter.connect(surfGain);
+    surfGain.connect(ambientComp);
+    surfSrc.start();
+
+    // 2. 海岸微風聲（Pink Noise，已正規化並移除過度衰減）
     const windLen = audioCtx.sampleRate * 5;
     const windBuf = audioCtx.createBuffer(1, windLen, audioCtx.sampleRate);
     const bData = windBuf.getChannelData(0);
@@ -431,37 +508,47 @@ function startOceanWavesAndBreeze() {
       b0 = 0.99765 * b0 + white * 0.0990460;
       b1 = 0.96300 * b1 + white * 0.2965164;
       b2 = 0.57000 * b2 + white * 1.0526913;
-      bData[i] = (b0 + b1 + b2 + white * 0.1848) * 0.14;
+      bData[i] = b0 + b1 + b2 + white * 0.1848;
     }
+    normalizeBuffer(bData, 0.85);
+
     const windSrc = audioCtx.createBufferSource();
     windSrc.buffer = windBuf;
     windSrc.loop = true;
 
     const windFilter = audioCtx.createBiquadFilter();
     windFilter.type = "bandpass";
-    windFilter.Q.value = 2.0;
-    windFilter.frequency.value = 540;
+    windFilter.Q.value = 1.45;
+    windFilter.frequency.value = 620;
 
     const windGain = audioCtx.createGain();
-    windGain.gain.value = 0.08;
+    windGain.gain.value = AUDIO_VOLUME.windMin;
 
     windSrc.connect(windFilter);
     windFilter.connect(windGain);
-    windGain.connect(audioCtx.destination);
+    windGain.connect(ambientComp);
     windSrc.start();
 
+    // 動態潮汐起落與海風呼吸
     const startTime = performance.now();
     function updateAmbient() {
       if (audioCtx && audioCtx.state === "running") {
         const t = (performance.now() - startTime) / 1000;
         const now = audioCtx.currentTime;
+
         const wavePhase = (Math.sin((t * Math.PI * 2) / 7.5 - Math.PI / 2) + 1) / 2;
-        waveFilter.frequency.setTargetAtTime(220 + wavePhase * 780, now, 0.12);
-        waveGain.gain.setTargetAtTime(0.08 + wavePhase * 0.22, now, 0.12);
+        const wGainTarget = AUDIO_VOLUME.waveMin + wavePhase * (AUDIO_VOLUME.waveMax - AUDIO_VOLUME.waveMin);
+        waveFilter.frequency.setTargetAtTime(280 + wavePhase * 820, now, 0.12);
+        waveGain.gain.setTargetAtTime(wGainTarget, now, 0.12);
+
+        // 浪花在波峰拍岸時特別明顯
+        surfFilter.frequency.setTargetAtTime(850 + wavePhase * 1250, now, 0.12);
+        surfGain.gain.setTargetAtTime(wGainTarget * (0.24 + wavePhase * 0.28), now, 0.12);
 
         const windPhase = (Math.sin((t * Math.PI * 2) / 11 + 0.8) + 1) / 2;
-        windFilter.frequency.setTargetAtTime(380 + windPhase * 520, now, 0.15);
-        windGain.gain.setTargetAtTime(0.05 + windPhase * 0.11, now, 0.15);
+        const wiGainTarget = AUDIO_VOLUME.windMin + windPhase * (AUDIO_VOLUME.windMax - AUDIO_VOLUME.windMin);
+        windFilter.frequency.setTargetAtTime(420 + windPhase * 680, now, 0.15);
+        windGain.gain.setTargetAtTime(wiGainTarget, now, 0.15);
       }
       requestAnimationFrame(updateAmbient);
     }
@@ -472,7 +559,7 @@ function startOceanWavesAndBreeze() {
 function startWarmElectricPianoFallback() {
   if (fallbackBgmTimer || !audioCtx) return;
   const bgmGain = audioCtx.createGain();
-  bgmGain.gain.value = 0.45;
+  bgmGain.gain.value = AUDIO_VOLUME.bgm * 0.85;
   bgmGain.connect(getOut());
 
   const chords = [
@@ -735,7 +822,7 @@ document.addEventListener("visibilitychange", () => {
 
 document.getElementById("musicStatusBtn").addEventListener("click", () => {
   startWarmAudioExperience();
-  showToast("暖暖旋律陪伴中，這份溫暖不會關掉喔", "mdi:music-note");
+  showToast("暖暖旋律與海風海浪陪伴中，這份溫暖不會關掉喔", "mdi:music-note");
 });
 
 /* =========================================================================
@@ -1026,38 +1113,85 @@ function startAutoCoastalBreeze() {
 }
 
 /* =========================================================================
-   渲染六位朋友禮物盒
+   渲染六位朋友禮物盒（五棵獨立海邊願望樹組成樹叢 + 黃文澔海面帆船）
    ========================================================================= */
 const oceanSingleContainer = document.getElementById("oceanSingleContainer");
 const treeRowTop = document.getElementById("treeRowTop");
 const treeRowMid = document.getElementById("treeRowMid");
 const treeRowBottom = document.getElementById("treeRowBottom");
 
-function createTreeGiftNode(friend, idx) {
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "tree-hanging-gift pointer-events-auto flex flex-col items-center group focus:outline-none";
-  btn.style.setProperty("--sway-dur", `${3.8 + (idx % 3) * 0.6}s`);
-  btn.style.setProperty("--sway-delay", `${-idx * 0.85}s`);
+// 讓五棵樹的葉色有些微自然層次，合成一整叢海邊暖陽樹林
+const TREE_LEAF_PALETTES = [
+  { dark: "#529268", mid: "#66AE7B", light: "#7CC28E" },
+  { dark: "#4C8C66", mid: "#5FA579", light: "#75BC8C" },
+  { dark: "#57986A", mid: "#6CB480", light: "#82C894" },
+  { dark: "#4F9065", mid: "#63AA78", light: "#79BF8C" },
+  { dark: "#55946B", mid: "#69AF7E", light: "#80C592" }
+];
 
-  btn.innerHTML = `
-    <div class="w-[1.5px] h-4 bg-amber-900/45"></div>
-    <div class="relative w-12 h-11 rounded-xl shadow-md flex items-center justify-center transition-transform group-active:scale-95 border border-white/75"
-         style="background: linear-gradient(135deg, ${friend.color}, ${friend.color}DD);">
-      <div class="absolute inset-x-0 h-2 bg-white/35"></div>
-      <div class="absolute inset-y-0 w-2 bg-white/35"></div>
-      <iconify-icon icon="mdi:gift" width="22" height="22" class="relative z-10 text-white drop-shadow-sm"></iconify-icon>
-    </div>
-    <div class="mt-1 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/95 shadow-md border whitespace-nowrap"
-         style="border-color: ${friend.color}66; color: ${friend.color};">
-      <iconify-icon icon="${friend.frontIcon}" width="13" height="13"></iconify-icon>
-      <span class="text-[11px] font-bold tracking-tight">${friend.name}</span>
-      <iconify-icon icon="${friend.backIcon}" width="13" height="13"></iconify-icon>
+function createTreeGiftNode(friend, idx) {
+  const leaf = TREE_LEAF_PALETTES[idx % TREE_LEAF_PALETTES.length];
+  const wrapper = document.createElement("div");
+  wrapper.className = "grove-tree-unit";
+
+  wrapper.innerHTML = `
+    <!-- 專屬海邊願望樹 SVG（每份禮物都真實垂掛在樹冠枝條內） -->
+    <svg class="pointer-events-none absolute inset-0 w-full h-full drop-shadow-[0_6px_12px_rgba(120,72,38,0.13)]"
+         viewBox="0 0 160 174" fill="none" aria-hidden="true">
+      <ellipse cx="80" cy="162" rx="44" ry="7" fill="#C9965E" opacity="0.45"/>
+      <!-- 樹幹與分枝 -->
+      <path d="M72,161 C74,136 75,112 73,90 L87,90 C85,112 86,136 88,161 Z" fill="#8A5A3B"/>
+      <path d="M77,112 Q58,95 44,82" stroke="#8A5A3B" stroke-width="5" stroke-linecap="round"/>
+      <path d="M83,110 Q102,93 116,80" stroke="#8A5A3B" stroke-width="5" stroke-linecap="round"/>
+
+      <!-- 隨微風搖曳的豐滿樹冠 -->
+      <g class="tree-canopy-sway" style="--canopy-dur: ${5.4 + (idx % 3) * 0.7}s; --canopy-delay: ${-idx * 0.9}s;">
+        <circle cx="44" cy="76" r="34" fill="${leaf.dark}"/>
+        <circle cx="116" cy="76" r="34" fill="${leaf.dark}"/>
+        <circle cx="80" cy="50" r="40" fill="${leaf.mid}"/>
+        <circle cx="56" cy="52" r="29" fill="${leaf.light}"/>
+        <circle cx="104" cy="52" r="29" fill="${leaf.light}"/>
+        <circle cx="80" cy="78" r="36" fill="${leaf.mid}"/>
+        <!-- 掛禮物用的暖木橫枝 -->
+        <path d="M50,62 Q80,55 110,62" stroke="#7A4E32" stroke-width="3.2" stroke-linecap="round" opacity="0.72"/>
+        <!-- 樹冠暖陽小花點綴 -->
+        <circle cx="42" cy="52" r="3.4" fill="#FDE68A" opacity="0.9"/>
+        <circle cx="118" cy="50" r="3.2" fill="#FBCFE8" opacity="0.9"/>
+        <circle cx="80" cy="24" r="3" fill="${friend.lightBg}" opacity="0.95"/>
+        <circle cx="122" cy="84" r="2.8" fill="#FEF08A" opacity="0.85"/>
+      </g>
+    </svg>
+
+    <!-- 精準固定在橫枝節點（top: 56px）的垂掛禮物盒 -->
+    <div class="absolute top-[56px] left-1/2 -translate-x-1/2 z-20">
+      <button type="button"
+              class="tree-hanging-gift pointer-events-auto flex flex-col items-center group focus:outline-none"
+              style="--sway-dur: ${3.8 + (idx % 3) * 0.6}s; --sway-delay: ${-idx * 0.85}s;">
+        <!-- 繫在樹枝上的小繩結與掛繩 -->
+        <span class="w-2 h-2 rounded-full bg-amber-200 border border-amber-800/50 -mb-0.5 shadow-xs"></span>
+        <span class="w-[1.8px] h-4 bg-amber-950/60"></span>
+
+        <!-- 禮物盒本體 -->
+        <div class="relative w-12 h-11 rounded-xl shadow-md flex items-center justify-center transition-transform group-active:scale-95 border border-white/80"
+             style="background: linear-gradient(135deg, ${friend.color}, ${friend.color}DD);">
+          <div class="absolute inset-x-0 h-2 bg-white/35"></div>
+          <div class="absolute inset-y-0 w-2 bg-white/35"></div>
+          <iconify-icon icon="mdi:gift" width="22" height="22" class="relative z-10 text-white drop-shadow-sm"></iconify-icon>
+        </div>
+
+        <!-- 朋友名字標籤 -->
+        <div class="mt-1.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/95 shadow-md border whitespace-nowrap"
+             style="border-color: ${friend.color}77; color: ${friend.color};">
+          <iconify-icon icon="${friend.frontIcon}" width="13" height="13"></iconify-icon>
+          <span class="text-[11px] font-bold tracking-tight">${friend.name}</span>
+          <iconify-icon icon="${friend.backIcon}" width="13" height="13"></iconify-icon>
+        </div>
+      </button>
     </div>
   `;
 
-  btn.addEventListener("click", () => handleGiftClick(friend));
-  return btn;
+  wrapper.querySelector("button").addEventListener("click", () => handleGiftClick(friend));
+  return wrapper;
 }
 
 function createOceanSailboatGift(friend) {
@@ -1097,11 +1231,12 @@ function renderAllGifts() {
   treeRowMid.innerHTML = "";
   treeRowBottom.innerHTML = "";
 
-  FRIENDS_DATA.forEach((friend, idx) => {
+  let treeIdx = 0;
+  FRIENDS_DATA.forEach((friend) => {
     if (friend.location === "ocean") {
       oceanSingleContainer.appendChild(createOceanSailboatGift(friend));
     } else {
-      const node = createTreeGiftNode(friend, idx);
+      const node = createTreeGiftNode(friend, treeIdx++);
       if (friend.row === "top") treeRowTop.appendChild(node);
       else if (friend.row === "mid") treeRowMid.appendChild(node);
       else treeRowBottom.appendChild(node);
@@ -1110,7 +1245,7 @@ function renderAllGifts() {
 }
 
 /* =========================================================================
-   幸運四葉草/三葉草 + 小羊 + 彩色外部 Icon 祝福雨
+   幸運四葉草/三葉草 + 沙灘小羊（左右永不重複、每點必換新台詞）+ 祝福雨
    ========================================================================= */
 const luckCountEl = document.getElementById("luckCount");
 
@@ -1166,19 +1301,34 @@ document.getElementById("rightShamrockBtn").addEventListener("click", function (
 });
 document.getElementById("luckBadgeBtn").addEventListener("click", () => triggerCloverLuck(null));
 
-function bindSheep(btnId, bubbleId) {
+function bindSheep(btnId, bubbleId, otherBubbleId) {
   const btn = document.getElementById(btnId);
   const bubble = document.getElementById(bubbleId);
-  btn.addEventListener("click", () => {
+  const otherBubble = document.getElementById(otherBubbleId);
+
+  const triggerSheep = () => {
     playArpeggio([523.25, 659.25], 80, 0.35);
+
     btn.classList.remove("sheep-hop");
     void btn.offsetWidth;
     btn.classList.add("sheep-hop");
-    bubble.textContent = SHEEP_LINES[Math.floor(Math.random() * SHEEP_LINES.length)];
-  });
+
+    const currentText = bubble.textContent.trim();
+    const otherText = otherBubble ? otherBubble.textContent.trim() : "";
+    const candidates = SHEEP_LINES.filter((line) => line !== currentText && line !== otherText);
+    const nextLine = candidates[Math.floor(Math.random() * candidates.length)] || SHEEP_LINES[0];
+
+    bubble.textContent = nextLine;
+    bubble.classList.remove("bubble-pop");
+    void bubble.offsetWidth;
+    bubble.classList.add("bubble-pop");
+  };
+
+  btn.addEventListener("click", triggerSheep);
+  bubble.addEventListener("click", triggerSheep);
 }
-bindSheep("sheepLeftBtn", "sheepLeftBubble");
-bindSheep("sheepRightBtn", "sheepRightBubble");
+bindSheep("sheepLeftBtn", "sheepLeftBubble", "sheepRightBubble");
+bindSheep("sheepRightBtn", "sheepRightBubble", "sheepLeftBubble");
 
 /* =========================================================================
    安全彈窗開關工具（強制歸零頂部捲動）
