@@ -419,7 +419,7 @@
   </div>
 
   <!-- =========================================================================
-       彈窗 2：滑動讓蝴蝶結一點一點慢慢鬆開 -> 3D 立體火漆印章拆封
+       彈窗 2：滑動慢慢鬆開蝴蝶結 -> 像刮刮樂一樣刮開 3D 立體火漆印章
        ========================================================================= -->
   <div id="unwrapModal" class="modal-backdrop">
     <div id="unboxCard" class="modal-card-center max-w-xs rounded-3xl bg-[#FFFDF9] border-2 shadow-2xl p-6 text-center relative mt-6">
@@ -430,6 +430,7 @@
       <p id="unboxSubtitle" class="text-xs font-bold mb-1">解鎖成功</p>
       <h3 id="unboxTitle" class="font-serif-tc text-xl font-bold text-[#4A2C20] mb-3 text-balance">慢慢鬆開專屬蝴蝶結</h3>
 
+      <!-- 步驟 1：滑動慢慢鬆開蝴蝶結 -->
       <div id="ribbonStage">
         <div class="relative w-44 h-40 mx-auto mb-3 flex items-center justify-center">
           <svg id="bowGiftSvg" viewBox="0 0 200 180" class="w-full h-full overflow-visible drop-shadow-md">
@@ -471,6 +472,7 @@
         </div>
       </div>
 
+      <!-- 步驟 2：刮刮樂式 3D 火漆印章 -->
       <div id="sealStage" class="hidden pt-2">
         <div class="envelope-3d-scene mb-4">
           <div id="envelopeBody" class="envelope-body">
@@ -487,20 +489,16 @@
               <polygon points="0,0 248,0 124,90" fill="#FAF2E3" stroke="rgba(212,175,55,0.45)" stroke-width="1.2" />
             </svg>
 
-            <!-- 像刮刮樂一樣可一點一點刮剝的 3D 火漆印章區 -->
             <div id="waxScratchZone" class="wax-scratch-zone" aria-label="用手指來回刮開火漆印章">
-              <!-- 封蠟剝落後露出的底層燙金封口 -->
               <div class="wax-under-reveal">
                 <iconify-icon icon="mdi:clover" width="26" height="26" class="text-amber-500/85"></iconify-icon>
                 <span class="text-[9px] font-bold tracking-widest text-amber-700/80">OPEN</span>
               </div>
-              <!-- 上層立體火漆封蠟 Canvas（Retina 雙倍解析度，touch-action:none 防誤滑頁面） -->
               <canvas id="waxScratchCanvas" width="180" height="180" class="wax-scratch-canvas"></canvas>
             </div>
           </div>
         </div>
 
-        <!-- 刮剝即時進度條 -->
         <div class="w-48 mx-auto mb-2">
           <div class="h-1.5 rounded-full bg-amber-100 border border-amber-200/80 overflow-hidden">
             <div id="waxPeelBar" class="h-full w-0 rounded-full transition-all duration-100"></div>
@@ -509,7 +507,6 @@
         <p id="sealGuideText" class="text-xs text-[#7A4B3A] leading-relaxed text-balance">
           用手指在火漆印章上來回刮一刮，把封蠟慢慢撕開
         </p>
-      </div>
       </div>
     </div>
   </div>
@@ -687,7 +684,6 @@
               </div>
             </div>
 
-            <!-- iPhone 尚未授權動作感應時才顯示的啟動鈕 -->
             <button id="enableMotionBtn" type="button"
                     class="hidden mt-2.5 min-h-[36px] px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-amber-100 hover:bg-amber-200 text-[#6E3F2E] border border-amber-300/80 transition inline-flex items-center gap-1">
               <iconify-icon icon="mdi:cellphone-vibrate" width="14" height="14" class="text-amber-700"></iconify-icon>
@@ -698,7 +694,6 @@
               <iconify-icon icon="mdi:cellphone-vibrate" width="13" height="13"></iconify-icon>
               <span>搖一搖感應已就緒，快晃晃手機吧！</span>
             </div>
-            <!-- 僅在沒有加速度感測器的電腦版顯示 -->
             <button id="desktopShakeBtn" type="button"
                     class="hidden mt-2.5 min-h-[34px] px-3.5 py-1 rounded-full text-[11px] font-bold bg-white/90 text-[#7A4B3A] border border-amber-300/80 active:scale-95 transition inline-flex items-center gap-1">
               <iconify-icon icon="mdi:gesture-tap" width="14" height="14" class="text-amber-600"></iconify-icon>
