@@ -456,38 +456,65 @@ iconify-icon {
   z-index: 1;
 }
 
-.wax-seal-btn {
+/* 刮刮樂式 3D 火漆印章與剝落蠟屑 */
+.wax-scratch-zone {
   position: absolute;
   left: 50%;
   top: 76px;
   transform: translate(-50%, -50%);
   z-index: 10;
-  width: 78px;
-  height: 78px;
-  background: transparent;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  filter: drop-shadow(0 6px 8px rgba(42, 18, 12, 0.42));
-  transition: transform 0.2s ease;
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  transition: opacity 0.45s ease, transform 0.45s ease;
 }
-.wax-seal-btn:active {
-  transform: translate(-50%, -50%) scale(0.95);
-}
-.wax-half {
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
-  transform-origin: 50px 50px;
-}
-.wax-seal-btn.cracking .wax-crack-lines {
-  opacity: 1 !important;
-}
-.wax-seal-btn.split .wax-half-left {
-  transform: translate(-28px, 24px) rotate(-32deg);
+.wax-scratch-zone.peeled-done {
   opacity: 0;
+  transform: translate(-50%, -50%) scale(1.18);
+  pointer-events: none;
 }
-.wax-seal-btn.split .wax-half-right {
-  transform: translate(28px, 24px) rotate(32deg);
-  opacity: 0;
+.wax-under-reveal {
+  position: absolute;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFDF5 0%, #F7E8C8 100%);
+  border: 1.5px dashed rgba(198, 139, 44, 0.55);
+  box-shadow: inset 0 2px 6px rgba(138, 90, 59, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  pointer-events: none;
+}
+.wax-scratch-canvas {
+  position: relative;
+  z-index: 2;
+  width: 90px;
+  height: 90px;
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(0 6px 8px rgba(42, 18, 12, 0.38));
+}
+.wax-scratch-canvas:active {
+  cursor: grabbing;
+}
+
+@keyframes waxFlakeDrop {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 0.95; }
+  100% { transform: translate(var(--fx, 14px), var(--fy, 42px)) rotate(var(--frot, 140deg)) scale(0.35); opacity: 0; }
+}
+.wax-flake {
+  position: fixed;
+  z-index: 1250;
+  pointer-events: none;
+  border-radius: 38% 62% 55% 45%;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  animation: waxFlakeDrop 0.58s cubic-bezier(0.25, 0.6, 0.45, 1) forwards;
 }
 
 /* 手寫復古信紙樣式 */
