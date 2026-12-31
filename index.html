@@ -100,7 +100,7 @@
       <div id="countdownNum" class="font-serif-tc text-8xl font-black text-amber-200 drop-shadow-[0_0_32px_rgba(251,191,36,0.85)]">3</div>
     </div>
 
-    <!-- 步驟 3：101 煙火綻放中（不會自動跳轉，獨立頂層 z-[120] 手動按鈕） -->
+    <!-- 步驟 3：101 煙火綻放中 -->
     <div id="fireworkBanner" class="hidden relative z-[120] flex-col items-center -mt-20 px-4">
       <p class="text-xs tracking-[0.28em] text-amber-200 mb-1">2027 HAPPY NEW YEAR</p>
       <h2 class="font-serif-tc text-2xl sm:text-3xl font-black text-white drop-shadow-[0_2px_20px_rgba(251,191,36,0.9)] text-balance">
@@ -125,7 +125,6 @@
        2. 主世界：暖陽日出天空 -> 上方海邊願望樹叢(5棵樹) -> 下方湛藍海面(黃文澔) -> 沙灘小羊
        ========================================================================= -->
   <main id="mainWorld" class="opacity-0 transition-opacity duration-1000">
-    <!-- 主畫面煙火粒子層（絕不攔截點擊） -->
     <canvas id="mainFxCanvas"></canvas>
 
     <!-- 頂部固定導覽列 -->
@@ -165,12 +164,10 @@
 
     <!-- Zone A：暖陽日出天空區 -->
     <header id="skyInteractiveZone" class="relative z-20 w-full max-w-lg mx-auto pt-1 pb-0 text-center">
-      <!-- 日出暖陽與淡雲 -->
       <div class="pointer-events-none absolute right-6 top-16 w-24 h-24 rounded-full bg-gradient-to-br from-[#FFFDF2] via-amber-200/90 to-orange-300/70 opacity-90 blur-[1px] shadow-[0_0_75px_rgba(255,212,130,0.95)]"></div>
       <div class="soft-cloud pointer-events-none absolute left-4 top-20 w-28 h-7 rounded-full bg-white/45 blur-md" style="--cdur: 19s;"></div>
       <div class="soft-cloud pointer-events-none absolute right-20 top-24 w-24 h-6 rounded-full bg-white/35 blur-md" style="--cdur: 23s; animation-delay: -6s;"></div>
 
-      <!-- 3 欄 Grid 主標題：左四葉草 | 中間兩行標題 | 右三葉草 -->
       <div class="title-clover-grid relative z-[25]">
         <button id="leftCloverBtn" type="button" class="clover-left-wrap pointer-events-auto flex items-center justify-center w-[44px] h-[44px] focus:outline-none" aria-label="四葉草">
           <iconify-icon id="leftCloverIcon" icon="mdi:clover" width="34" height="34"></iconify-icon>
@@ -187,13 +184,11 @@
         </button>
       </div>
 
-      <!-- 副標題 -->
       <p class="relative z-20 text-xs sm:text-sm text-[#7A4B3A] mt-1.5 px-4 leading-relaxed text-balance">
         <span class="block">海邊願望樹叢與蔚藍海面上，藏著給六位重要朋友的專屬禮物。</span>
         <span class="block">點點天空放煙火、收集幸運草，找到你的名字拆開祝福吧</span>
       </p>
 
-      <!-- 獨立遠方地平線景觀帶 + 右側不擋字的台北 101 -->
       <div class="relative w-full h-28 mt-2">
         <svg class="pointer-events-none absolute inset-x-0 bottom-0 w-full h-14 opacity-60" viewBox="0 0 600 80" preserveAspectRatio="none" fill="none">
           <path d="M0,80 L0,52 Q110,24 230,48 T460,38 Q535,28 600,44 L600,80 Z" fill="#E3C3B5"/>
@@ -221,9 +216,8 @@
       </div>
     </header>
 
-    <!-- Zone B：上方暖金沙灘與海邊願望樹叢（5 棵專屬願望樹，每份禮物確實掛在樹枝上） -->
+    <!-- Zone B：上方暖金沙灘與海邊願望樹叢（5 棵專屬願望樹） -->
     <section class="upper-beach-bg relative z-20 w-full pt-2 pb-10 overflow-hidden">
-      <!-- 自動飄過的微風線與花葉 -->
       <div class="wind-wisp top-10" style="--wdur: 10s; --wdelay: 0s;">
         <svg width="90" height="16" viewBox="0 0 90 16" fill="none"><path d="M2,10 Q28,2 56,9 T88,6" stroke="rgba(255,255,255,0.65)" stroke-width="1.6" stroke-linecap="round"/></svg>
       </div>
@@ -235,7 +229,6 @@
       <div class="breeze-leaf top-72 text-amber-500/75" style="--ldur: 13.5s; --ldelay: -9s;"><iconify-icon icon="mdi:clover" width="14" height="14"></iconify-icon></div>
 
       <div class="relative max-w-lg mx-auto px-2 sm:px-3">
-        <!-- 區塊小標 -->
         <div class="text-center mb-3">
           <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/85 border border-amber-200/90 shadow-xs text-[11px] font-bold text-[#6E3F2E] whitespace-nowrap">
             <iconify-icon icon="mdi:pine-tree" width="15" height="15" class="text-emerald-600"></iconify-icon>
@@ -243,9 +236,7 @@
           </span>
         </div>
 
-        <!-- 5 棵相連海邊願望樹叢（2 - 1 - 2 錯落立體排列，背景草坡串聯成一叢） -->
         <div class="relative w-full max-w-[392px] mx-auto pt-1 pb-2">
-          <!-- 背景柔和沙丘與低矮海濱樹叢剪影（串聯五棵樹成為一整叢） -->
           <svg class="pointer-events-none absolute inset-x-0 bottom-2 w-full h-[360px] opacity-45" viewBox="0 0 400 360" fill="none" preserveAspectRatio="none">
             <ellipse cx="200" cy="180" rx="175" ry="118" fill="#89C494" opacity="0.35" />
             <path d="M12,330 Q95,245 200,268 T388,325 L388,360 L12,360 Z" fill="#E3B980" opacity="0.55" />
@@ -254,7 +245,6 @@
             <circle cx="200" cy="272" r="46" fill="#5D9E72" opacity="0.35" />
           </svg>
 
-          <!-- 五棵各自掛著禮物的願望樹 -->
           <div class="relative z-20 flex flex-col items-center">
             <div id="treeRowTop" class="w-full grid grid-cols-2 gap-1.5 sm:gap-3 justify-items-center"></div>
             <div id="treeRowMid" class="w-full flex justify-center -mt-3"></div>
@@ -262,7 +252,6 @@
           </div>
         </div>
 
-        <!-- 溫柔往下探索提示 -->
         <div class="mt-3 text-center">
           <p class="gentle-bounce inline-flex items-center gap-1 text-[11px] font-bold text-[#7A4B3A]/85">
             <iconify-icon icon="mdi:chevron-double-down" width="15" height="15"></iconify-icon>
@@ -273,7 +262,7 @@
       </div>
     </section>
 
-    <!-- Zone C：柔和浪花銜接 -> 下方真實湛藍晨光海洋（黃文澔專屬漂流帆船） -->
+    <!-- Zone C：下方真實湛藍晨光海洋（黃文澔專屬漂流帆船） -->
     <section class="natural-ocean-bg relative z-20 w-full pt-8 pb-12 overflow-hidden">
       <svg class="tide-wash-soft pointer-events-none absolute inset-x-0 top-0 w-full h-10" viewBox="0 0 600 40" preserveAspectRatio="none" fill="none">
         <path d="M0,0 L600,0 L600,18 Q480,36 360,18 T120,22 Q60,30 0,16 Z" fill="#E2BA86"/>
@@ -299,7 +288,7 @@
       </svg>
     </section>
 
-    <!-- Zone D：底部暖沙灘與兩隻可愛互動小羊（點氣泡或點小羊皆可觸發） -->
+    <!-- Zone D：底部暖沙灘與兩隻可愛互動小羊 -->
     <footer class="pier-footer-bg relative z-20 w-full pt-5 pb-10 px-3 overflow-hidden">
       <div class="max-w-lg mx-auto">
         <div class="text-center mb-3">
@@ -310,7 +299,6 @@
         </div>
 
         <div class="grid grid-cols-2 gap-3 items-end">
-          <!-- 左側小羊 -->
           <div class="flex flex-col items-center">
             <button id="sheepLeftBubble" type="button"
                     class="mb-2 px-3 py-1.5 rounded-2xl bg-white/95 border border-amber-200 text-[11px] font-bold text-[#6E3F2E] shadow-sm text-center max-w-[160px] min-h-[34px] leading-snug text-balance active:scale-95 transition">
@@ -334,7 +322,6 @@
             </button>
           </div>
 
-          <!-- 右側小羊 -->
           <div class="flex flex-col items-center">
             <button id="sheepRightBubble" type="button"
                     class="mb-2 px-3 py-1.5 rounded-2xl bg-white/95 border border-amber-200 text-[11px] font-bold text-[#6E3F2E] shadow-sm text-center max-w-[160px] min-h-[34px] leading-snug text-balance active:scale-95 transition">
@@ -485,7 +472,7 @@
       </div>
 
       <div id="sealStage" class="hidden pt-2">
-        <div class="envelope-3d-scene mb-5">
+        <div class="envelope-3d-scene mb-4">
           <div id="envelopeBody" class="envelope-body">
             <div class="envelope-letter-peek">
               <iconify-icon icon="mdi:email-open-outline" width="26" height="26" class="text-amber-600"></iconify-icon>
@@ -500,63 +487,35 @@
               <polygon points="0,0 248,0 124,90" fill="#FAF2E3" stroke="rgba(212,175,55,0.45)" stroke-width="1.2" />
             </svg>
 
-            <button id="waxSealBtn" type="button" class="wax-seal-btn" aria-label="印破火漆印章">
-              <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible">
-                <defs>
-                  <radialGradient id="waxOuterGrad" cx="35%" cy="30%" r="68%">
-                    <stop offset="0%" id="waxColorLight" stop-color="#D94A64" />
-                    <stop offset="55%" id="waxColorMid" stop-color="#A61C3C" />
-                    <stop offset="100%" id="waxColorDark" stop-color="#630B20" />
-                  </radialGradient>
-                  <radialGradient id="waxInnerGrad" cx="65%" cy="68%" r="65%">
-                    <stop offset="0%" id="waxInnerLight" stop-color="#C22B4A" />
-                    <stop offset="70%" id="waxInnerMid" stop-color="#87122D" />
-                    <stop offset="100%" id="waxInnerDark" stop-color="#4A0716" />
-                  </radialGradient>
-                  <linearGradient id="goldFoilGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#FFF7D6" />
-                    <stop offset="45%" stop-color="#F6C85F" />
-                    <stop offset="100%" stop-color="#C68B2C" />
-                  </linearGradient>
-                  <clipPath id="clipWaxLeft">
-                    <path d="M0,0 L52,0 L46,24 L56,48 L44,72 L52,100 L0,100 Z" />
-                  </clipPath>
-                  <clipPath id="clipWaxRight">
-                    <path d="M52,0 L100,0 L100,100 L52,100 L44,72 L56,48 L46,24 Z" />
-                  </clipPath>
-                </defs>
-                <g class="wax-half wax-half-left" clip-path="url(#clipWaxLeft)">
-                  <path d="M50,6 C62,5 73,9 81,17 C89,25 94,36 93,48 C95,59 90,72 82,81 C73,89 62,94 50,93 C37,95 25,90 17,81 C9,73 5,61 7,49 C5,37 10,25 18,17 C26,9 38,6 50,6 Z" fill="url(#waxOuterGrad)" />
-                  <path d="M22,26 C30,15 44,12 56,14" stroke="rgba(255,255,255,0.38)" stroke-width="3.2" stroke-linecap="round" fill="none" />
-                  <circle cx="50" cy="50" r="30" fill="url(#waxInnerGrad)" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" />
-                  <circle cx="50" cy="50" r="25" fill="none" stroke="url(#goldFoilGrad)" stroke-width="1" stroke-dasharray="2.5 2" opacity="0.85" />
-                  <text x="50" y="46" text-anchor="middle" fill="url(#goldFoilGrad)" font-family="'Noto Serif TC', serif" font-weight="900" font-size="14" letter-spacing="1">2027</text>
-                  <path d="M50,59 C50,56 52.5,54 54.5,54 C56,54 57,55 57,56.5 C57,58.5 54.5,59.5 52,59.5 C54.5,59.5 57,60.5 57,62.5 C57,64 56,65 54.5,65 C52.5,65 50,63 50,60.5 C50,63 47.5,65 45.5,65 C44,65 43,64 43,62.5 C43,60.5 45.5,59.5 48,59.5 C45.5,59.5 43,58.5 43,56.5 C43,55 44,54 45.5,54 C47.5,54 50,56 50,59 Z" fill="url(#goldFoilGrad)" />
-                </g>
-                <g class="wax-half wax-half-right" clip-path="url(#clipWaxRight)">
-                  <path d="M50,6 C62,5 73,9 81,17 C89,25 94,36 93,48 C95,59 90,72 82,81 C73,89 62,94 50,93 C37,95 25,90 17,81 C9,73 5,61 7,49 C5,37 10,25 18,17 C26,9 38,6 50,6 Z" fill="url(#waxOuterGrad)" />
-                  <path d="M22,26 C30,15 44,12 56,14" stroke="rgba(255,255,255,0.38)" stroke-width="3.2" stroke-linecap="round" fill="none" />
-                  <circle cx="50" cy="50" r="30" fill="url(#waxInnerGrad)" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" />
-                  <circle cx="50" cy="50" r="25" fill="none" stroke="url(#goldFoilGrad)" stroke-width="1" stroke-dasharray="2.5 2" opacity="0.85" />
-                  <text x="50" y="46" text-anchor="middle" fill="url(#goldFoilGrad)" font-family="'Noto Serif TC', serif" font-weight="900" font-size="14" letter-spacing="1">2027</text>
-                  <path d="M50,59 C50,56 52.5,54 54.5,54 C56,54 57,55 57,56.5 C57,58.5 54.5,59.5 52,59.5 C54.5,59.5 57,60.5 57,62.5 C57,64 56,65 54.5,65 C52.5,65 50,63 50,60.5 C50,63 47.5,65 45.5,65 C44,65 43,64 43,62.5 C43,60.5 45.5,59.5 48,59.5 C45.5,59.5 43,58.5 43,56.5 C43,55 44,54 45.5,54 C47.5,54 50,56 50,59 Z" fill="url(#goldFoilGrad)" />
-                </g>
-                <path class="wax-crack-lines" d="M52,6 L46,24 L56,48 L44,72 L52,93"
-                      stroke="#FFF4C2" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0"
-                      style="transition: opacity 0.14s ease;" />
-              </svg>
-            </button>
+            <!-- 像刮刮樂一樣可一點一點刮剝的 3D 火漆印章區 -->
+            <div id="waxScratchZone" class="wax-scratch-zone" aria-label="用手指來回刮開火漆印章">
+              <!-- 封蠟剝落後露出的底層燙金封口 -->
+              <div class="wax-under-reveal">
+                <iconify-icon icon="mdi:clover" width="26" height="26" class="text-amber-500/85"></iconify-icon>
+                <span class="text-[9px] font-bold tracking-widest text-amber-700/80">OPEN</span>
+              </div>
+              <!-- 上層立體火漆封蠟 Canvas（Retina 雙倍解析度，touch-action:none 防誤滑頁面） -->
+              <canvas id="waxScratchCanvas" width="180" height="180" class="wax-scratch-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- 刮剝即時進度條 -->
+        <div class="w-48 mx-auto mb-2">
+          <div class="h-1.5 rounded-full bg-amber-100 border border-amber-200/80 overflow-hidden">
+            <div id="waxPeelBar" class="h-full w-0 rounded-full transition-all duration-100"></div>
           </div>
         </div>
         <p id="sealGuideText" class="text-xs text-[#7A4B3A] leading-relaxed text-balance">
-          輕點立體火漆印章，拆開專屬信件
+          用手指在火漆印章上來回刮一刮，把封蠟慢慢撕開
         </p>
+      </div>
       </div>
     </div>
   </div>
 
   <!-- =========================================================================
-       彈窗 3：手寫體復古信箋 + 超生動活潑 3D 紅金竹籤筒幸運籤
+       彈窗 3：手寫體復古信箋 + 純搖一搖 3D 紅金竹籤筒幸運籤
        ========================================================================= -->
   <div id="letterModal" class="modal-backdrop">
     <div id="letterFrame" class="modal-card-center relative rounded-3xl bg-[#FFFBF2] border-2 shadow-2xl overflow-hidden">
@@ -600,7 +559,7 @@
           </div>
         </div>
 
-        <!-- 3D 紅金竹籤筒「2027 丁未羊年專屬幸運籤」 -->
+        <!-- 3D 紅金竹籤筒「2027 丁未羊年專屬幸運籤」（純晃手機抽籤） -->
         <div id="fortuneSection" class="relative mt-4 rounded-3xl p-4 sm:p-5 bg-gradient-to-b from-[#FFFDF7] via-[#FFF6E5] to-[#FFEFD6] border-2 border-amber-200/90 shadow-md text-center overflow-hidden">
           <iconify-icon icon="ph:sparkle-fill" width="17" height="17" class="twinkle-star pointer-events-none absolute left-3 top-3 text-amber-400" style="--tdur: 2.1s;"></iconify-icon>
           <iconify-icon icon="mdi:star-four-points" width="15" height="15" class="twinkle-star pointer-events-none absolute right-4 top-4 text-rose-400" style="--tdur: 2.6s; --tdelay: -0.8s;"></iconify-icon>
@@ -616,14 +575,14 @@
           <div id="fortuneTubeBox" class="relative z-10 flex flex-col items-center">
             <div id="shakeStatusPill"
                  class="mb-2 px-3 py-1 rounded-full bg-white/95 border border-amber-200 text-[11px] font-bold text-[#7A4B3A] shadow-xs inline-flex items-center gap-1 text-balance">
-              <iconify-icon icon="ph:sparkle-fill" width="13" height="13" class="text-amber-500"></iconify-icon>
-              <span>搖搖手機或連點竹籤筒，搖出 2027 好運！</span>
+              <iconify-icon icon="mdi:cellphone-vibrate" width="14" height="14" class="text-amber-500"></iconify-icon>
+              <span>拿起手機搖一搖，搖出 2027 專屬好運！</span>
             </div>
 
             <div class="relative flex items-end justify-center pt-2 pb-1">
-              <button id="shakeTubeBtn" type="button"
-                      class="relative w-40 h-40 flex items-center justify-center focus:outline-none active:scale-95 transition"
-                      aria-label="搖出 2027 幸運籤">
+              <div id="shakeTubeBtn"
+                   class="relative w-40 h-40 flex items-center justify-center select-none"
+                   aria-label="2027 幸運竹籤筒">
                 <svg id="bambooCylinderSvg" viewBox="0 0 160 170" class="bamboo-idle w-full h-full overflow-visible drop-shadow-[0_10px_16px_rgba(140,60,25,0.26)]">
                   <defs>
                     <linearGradient id="tubeRedGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -703,7 +662,7 @@
                     <circle cx="9.5" cy="0" r="2.6" fill="#C48216" />
                   </g>
                 </svg>
-              </button>
+              </div>
             </div>
 
             <div class="w-full max-w-[245px] mt-1">
@@ -721,23 +680,30 @@
               </div>
               <div class="mt-0.5 flex items-center justify-between text-[11px] font-bold text-[#7A4B3A]">
                 <span class="inline-flex items-center gap-1">
-                  <iconify-icon icon="mdi:hand-pointing-up" width="13" height="13" class="text-amber-600"></iconify-icon>
-                  <span>連點籤筒或搖手機</span>
+                  <iconify-icon icon="mdi:cellphone-vibrate" width="13" height="13" class="text-amber-600"></iconify-icon>
+                  <span>輕輕搖晃手機集氣</span>
                 </span>
                 <span id="shakePercentText" class="text-amber-700">0%</span>
               </div>
             </div>
 
+            <!-- iPhone 尚未授權動作感應時才顯示的啟動鈕 -->
             <button id="enableMotionBtn" type="button"
                     class="hidden mt-2.5 min-h-[36px] px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-amber-100 hover:bg-amber-200 text-[#6E3F2E] border border-amber-300/80 transition inline-flex items-center gap-1">
               <iconify-icon icon="mdi:cellphone-vibrate" width="14" height="14" class="text-amber-700"></iconify-icon>
-              <span>點此開啟搖一搖感應</span>
+              <span>點此允許搖一搖感應</span>
             </button>
             <div id="motionActiveBadge"
                  class="hidden mt-2 px-3 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 inline-flex items-center gap-1">
               <iconify-icon icon="mdi:cellphone-vibrate" width="13" height="13"></iconify-icon>
-              <span>搖一搖感應已開啟，搖起來或直接點籤筒！</span>
+              <span>搖一搖感應已就緒，快晃晃手機吧！</span>
             </div>
+            <!-- 僅在沒有加速度感測器的電腦版顯示 -->
+            <button id="desktopShakeBtn" type="button"
+                    class="hidden mt-2.5 min-h-[34px] px-3.5 py-1 rounded-full text-[11px] font-bold bg-white/90 text-[#7A4B3A] border border-amber-300/80 active:scale-95 transition inline-flex items-center gap-1">
+              <iconify-icon icon="mdi:gesture-tap" width="14" height="14" class="text-amber-600"></iconify-icon>
+              <span>電腦版點此模擬搖晃</span>
+            </button>
           </div>
 
           <div id="fortuneResultBox" class="hidden relative z-10">
