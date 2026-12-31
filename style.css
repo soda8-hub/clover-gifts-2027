@@ -101,7 +101,7 @@ iconify-icon {
 }
 
 /* =========================================================
-   2. 主世界：暖陽日出天空 -> 海邊願望樹(上) -> 湛藍海面(下) -> 沙灘小羊
+   2. 主世界：暖陽日出天空 -> 海邊願望樹叢(上) -> 湛藍海面(下) -> 沙灘小羊
    ========================================================= */
 #mainWorld {
   position: relative;
@@ -136,7 +136,6 @@ iconify-icon {
   animation: cloudDrift var(--cdur, 18s) ease-in-out infinite;
 }
 
-/* 標題左右四葉草 & 三葉草：嚴格三欄 Grid（44px 1fr 44px） */
 .title-clover-grid {
   display: grid;
   grid-template-columns: 44px 1fr 44px;
@@ -184,7 +183,7 @@ iconify-icon {
   animation: eqPulse 0.9s ease-in-out infinite;
 }
 
-/* Zone B：海邊暖陽沙灘 & 願望樹（上方第一視覺區） */
+/* Zone B：海邊暖陽沙灘 & 5 棵專屬願望樹叢 */
 .upper-beach-bg {
   background: linear-gradient(180deg,
     rgba(251, 216, 186, 0) 0%,
@@ -222,18 +221,26 @@ iconify-icon {
 }
 
 @keyframes canopySway {
-  0%, 100% { transform: rotate(-1.1deg) scaleX(1); }
-  50%      { transform: rotate(1.5deg) scaleX(1.015); }
+  0%, 100% { transform: rotate(-1.4deg) scaleX(1); }
+  50%      { transform: rotate(1.8deg) scaleX(1.015); }
 }
 .tree-canopy-sway {
-  transform-origin: 50% 95%;
-  animation: canopySway 6.2s ease-in-out infinite;
+  transform-origin: 80px 110px;
+  animation: canopySway var(--canopy-dur, 5.8s) ease-in-out infinite;
+  animation-delay: var(--canopy-delay, 0s);
+}
+
+.grove-tree-unit {
+  position: relative;
+  width: 162px;
+  height: 174px;
+  flex-shrink: 0;
 }
 
 @keyframes hangingSway {
-  0%   { transform: rotate(-3.8deg); }
-  50%  { transform: rotate(4.2deg); }
-  100% { transform: rotate(-3.8deg); }
+  0%   { transform: rotate(-3.4deg); }
+  50%  { transform: rotate(3.8deg); }
+  100% { transform: rotate(-3.4deg); }
 }
 .tree-hanging-gift {
   transform-origin: top center;
@@ -243,9 +250,9 @@ iconify-icon {
 
 @keyframes naturalGust {
   0%   { transform: rotate(0deg); }
-  25%  { transform: rotate(10deg); }
-  55%  { transform: rotate(-7deg); }
-  80%  { transform: rotate(4deg); }
+  25%  { transform: rotate(9deg); }
+  55%  { transform: rotate(-6.5deg); }
+  80%  { transform: rotate(3.5deg); }
   100% { transform: rotate(0deg); }
 }
 .tree-hanging-gift.gusting {
@@ -260,7 +267,7 @@ iconify-icon {
   animation: gentleBounce 2.2s ease-in-out infinite;
 }
 
-/* Zone C：柔白浪花 -> 真實湛藍閃耀海面（下方區，黃文澔專屬） */
+/* Zone C：柔白浪花 -> 真實湛藍閃耀海面（黃文澔專屬） */
 .natural-ocean-bg {
   background: linear-gradient(180deg,
     #C8EAE4 0%,
@@ -325,6 +332,15 @@ iconify-icon {
 }
 .sheep-hop {
   animation: sheepHop 0.6s ease;
+}
+
+@keyframes bubblePop {
+  0%   { transform: scale(0.86); }
+  50%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+.bubble-pop {
+  animation: bubblePop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @keyframes lanternRise {
