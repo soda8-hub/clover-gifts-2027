@@ -1,7 +1,7 @@
 /* =========================================================================
-   【頂部設定區】回家上傳 GitHub Pages 前，請把 DEMO_MODE 改成 false
+   【頂部設定區】正式版已設為 false（隱藏「直接試開」按鈕）
    ========================================================================= */
-const DEMO_MODE = true;
+const DEMO_MODE = false;
 const MY_BIRTHDAY = 20050812;
 
 /* =========================================================================
@@ -29,12 +29,12 @@ const FRIENDS_DATA = [
 高二能遇見妳對我來說是這21年以來最好的禮物💝
 是我第一次覺得兩個人的關係好像真的是沒有期限的，我們的感情好像從未到期一樣，永遠都是新鮮的，明明一樣的事情做了好多遍，可每一個下次見面都能是當下，就是此刻，就是我和妳。
 這些話是不是應該在生日的時候告訴妳的呢～
-不過，也許妳知道，只不過我們很多事情都只是感受，從來沒有說出來過。
-我想和妳簽下無期合約，我想和妳擁有很多個下次見，我想和妳做很多我們一口一嘴說著以後長大要做的事。
-如果對象是白婕如的話，去哪裡、做什麼、天氣好不好，好像都不是最重要的，因為是和妳一起去的，所以這份回憶就足夠美好了。
+不過，也許妳知道，只是我們很多事情從來都是感受到的，從來沒有說出來過。
+我想和妳簽下無期合約，我想和妳擁有很多個下次見，我想和妳做很多我們一口嘴說著以後長大要做的事。
+如果對象是白婕如的話，去哪裡、做什麼、天氣好不好，好像都不是重要的，因為是和妳一起去的，所以這份回憶就足夠美好了。
 親愛的白婕如～ 2027新年快樂🫶🏻
 再和我簽下這一年的好朋友約定叭❣️
-今年是我們都要長大的一年，希望長大之後，仍然是在空閒時問一句：要不要見面？
+今年是我們都要長大的一年，希望長大之後，仍然是在空閒時間一句：要不要見面？
 就會找出兩個人都有空的時間一起出門的關係。
 ☘️2027一切順利，被幸福和好運包圍吧🍀
 身體健健康康的💪🏻  我愛妳🦭💌`,
@@ -60,8 +60,8 @@ const FRIENDS_DATA = [
     letter: `2027的第一天是我們認識的1953天哦！
 吳欣凌小朋友，明明是比我多體驗世界接近一個月的人，我好像還是喜歡在妳名字後面稱呼妳為小朋友。
 高中的妳很勤勞、很刻苦、很不愛吃飯、很容易泡在書裡不出來；現在的妳變成了泡在工作裡。
-不過，雖然還是過著繁忙的日子，但現在的妳好像終於願意多多和自己的身體說說話了。
-其實我很多時候都不敢告訴妳，在我心裡的妳真的是一位外顯特質會讓人仰望的存在。
+不過，雖然還是過著繁忙的日子，但現在的妳好像終於願意更多多和自己的身體說說話了。
+其實我很多時候都不敢告訴妳，在我心裡的妳真的是一位外顯特質讓人會仰望的存在。
 我不敢對妳說我羨慕妳，在很多地方，也許妳覺得沒什麼好羨慕的。
 可我依然覺得妳是我需要學習的對象，對事情、對生活，甚至是感情。
 謝謝妳願意讓自己踏進愛裡，謝謝妳願意承受未知的結果還是走了進去，謝謝妳沒有改變太多妳本來的樣子。謝謝妳延續了這樣的幸福。
@@ -92,7 +92,7 @@ const FRIENDS_DATA = [
     // ===== 可在此確認或微調信件文字 =====
     letter: `2027的第一天，是我們認識的1949天。
 是比較喜歡口頭聊天的林慈庭，是擁有自己標準和界線的林慈庭。
-明明是在線上聊天的次數很少的人，卻沒有讓我覺得我們感情不再一致了。
+明明在線上聊天的次數很少的人，卻沒有讓我覺得我們感情不再一致了。
 如果還記得的話，我曾經當著妳的面和妳說過我覺得妳是很勇敢的人。
 歌頌勇氣不知道是不是一件太過老生常談又或是只傳遞不實作的事。可我從來都覺得妳勇敢。
 在那些所有人都固定行駛的路，選擇再一次來過的妳，比所有人都清楚自己。
@@ -137,7 +137,7 @@ const FRIENDS_DATA = [
 我們有很多地方很像，又有很多地方不一樣。
 那些徬徨的、思考、未來、能不能，很多東西我們都想過。也許又會被妳碎念說，我又說一樣的話。可我還是想對妳說：我覺得妳想要做的事情，沒有一件妳做不到的。
 話劇、攝影、模特，這些在高中時候的鄭仲庭，會想過大學時的自己是這樣的存在嗎？
-也許想過，是以夢想、以仰望的方式去想。可大學的妳，是真的做到了，還不只一次。也許未來的徬徨無措一樣存在，但把我的話埋在心裡吧。在需要的時候，我會自己破出塵土，輕輕地灑落一些在妳的心上。
+也許想過，是以夢想、以仰望的方式去想。可大學的妳，是真的做到了，還不只一次。也許未來的徬徨無措一樣存在，但把我的話埋在心裡吧。在需要的時候，我會自己破出塵土，輕輕地灑落一些滴在妳的心上。
 鄭仲庭～ 2027新年快樂 我愛妳🫶🏻
 ☘️一切順利❣️現在收穫的幸福不要溜走，好運氣、擁有不懼前行的勇氣，都伴隨在妳身邊叭🍀`,
     fortuneKeyword: "燦爛綻放",
@@ -163,14 +163,14 @@ const FRIENDS_DATA = [
 不過高二到現在，肯定也五年多了。
 從來沒想過這樣在高中時淡淡卻小心的關係能夠一直維持到現在。
 比想像中還要敏感的人，比想像中還更有勇氣的人，又比想像中柔軟的人。
-從前的郭芮彤到現在的郭芮彤，真的是變了很多呢～
+從以前的郭芮彤到現在的郭芮彤，真的是變了很多呢～
 以前是那樣小心翼翼的人，現在也逐漸鼓起勇氣脫離自己不滿意的人。也擁有勇氣去見那本來遙遠卻能靠近的人。
 郭芮彤彤，妳很棒，我很喜歡這樣的妳❣️
 也許這中間還有很多的差異性，但妳願意做到以前不敢的事，就足夠具有勇氣和能收到愛意💝
 因為就是給妳的，因為妳做到了，所以一定要給妳的💌
 現在的郭芮彤彤已經比前年的自己，甚至是再前年的自己還要自得。很開心妳長大成為這樣的人了。但也許在我們見面的時候，依然嶄露出妳最原始的樣子也沒關係🫂
 郭芮彤，2027新年快樂 我愛妳🫶🏻
-☘️一切順利❣️好運和幸福伴隨在你身邊，在妳需要時勇氣也會悄悄露面，身邊希望留下的人都留下。還有愛的人，能在妳的願望裡繼續前行；還有，你們可以多多見面🍀`,
+☘️一切順利❣️好運和幸福伴隨在你身邊，在需要時的鼓起勇氣也會悄悄露面，身邊希望留下的人都留下。還有愛的人，能在妳的願望裡繼續前行；還有，你們可以多多見面🍀`,
     fortuneKeyword: "自在花開",
     fortuneText: "2027 羊年願妳越來越自在耀眼，希望留下的人都好好留在身邊，和愛的人多多見面，收穫滿滿溫柔與愛意。",
     luckyItem: "鬱金香香氛",
@@ -194,7 +194,7 @@ const FRIENDS_DATA = [
 感覺應該還在和朋友跨年叭 ☆ﾐ(o*･ω･)ﾉ
 2027的第一天是我們連續聊天的第17天哦！
 總感覺這樣的方式很唐突，可還是想給你準備一份新年禮物。順便說一些，也許應該告訴你的話？
-雖然已經說了很多個未來要一起做的事，但未來究竟是到哪一天也不確定呢><
+雖然已經說了很多個未來要一起做得事，但未來究竟是到哪一天也不確定呢><
 儘管我希望這個未來不要有期限一樣。
 認識你本身就是一件很神奇的事情，你看到這些，也許又會覺得我是很奇特的人。
 我說我在和你聊天之後就不去找那個之前很想找到的人，最一開始的你肯定覺得我很奇怪吧。
@@ -209,8 +209,8 @@ const FRIENDS_DATA = [
 我不知道，我不知道我們如果真的成為了那樣美好的關係，我會不會又緊抓著你不放。雖然你說，要抓緊一點。
 可我不知道，當身份真的轉變之後，你還能不能接受那樣的我。我不知道在上一次感情結束後到現在，我有沒有願意多照顧自己一些。所以我總說著想要和你把關係改變，實際上我也害怕。
 萬一我沒有改變的話，萬一遇見你是又為了讓我把這件事學習好，我不知道那時候的自己會怎麼面對這段關係的結束。
-你的很多話，都能帶給人很大的安心感，雖然也許換成是其他人，你也是這樣。可現在的我會灌輸自己，自己是目前在你這裡的特殊性。
-那兩次見面，我真的都很開心，謝謝你讓我擁抱，讓我牽手，讓我再次覺得如果能被這樣愛的話，會是一件很幸福的事情。太有力量了，在你身邊。
+你的很多話，都能帶給人很大的安心感，雖然也許換成是其他人，你也是這樣。可是我現在會灌輸自己，自己是目前在你這裡的特殊性。
+那兩次見面，我真的都很開心，謝謝你讓我擁抱，讓我牽手，讓我再次覺得如果被這樣愛的話，會是一件很幸福的事情。太有力量了，在你身邊。
 我不知道我們的緣分會在哪裡結束，但是遇見你這件事，依然是我覺得2026很幸福很奇妙的經歷，我很慶幸遇見你。我很高興認識你。希望能久一點就好了，至少現在是真的，這樣希望。
 2027新年快樂啦～😻
 ☘️祝你一切順利❣️工作上，各種事情上都是。希望身邊伴隨好運小精靈，健康、幸福，好事發生🍀`,
@@ -225,27 +225,19 @@ const BONUS_LOTS = [
   { kw: "羊羊得意", txt: "2027 丁未羊年，你許下的小願望會在意想不到的時刻悄悄實現！", item: "金色幸運幣", color: "晨曦暖金" },
   { kw: "吉星高照", txt: "今天起好運值自動加滿，出門遇見好天氣，做事遇見好隊友！", item: "四葉草書籤", color: "翡翠嫩綠" },
   { kw: "暖暖相伴", txt: "不管忙碌或悠閒，身邊總有真心懂你的人陪你大笑。", item: "溫暖圍巾", color: "奶油杏色" },
-  { kw: "平安喜樂", txt: "吃得香、睡得好、煩惱全消，就是 2027 年最棒的超級大吉！", item: "小羊抱枕", color: "珊瑚暖橘" },
-  { kw: "三羊開泰", txt: "2027 丁未羊年，壞運氣通通被海浪沖走，好機會、好心情與好朋友一次向你報到！", item: "海浪貝殼", color: "晴空海藍" },
-  { kw: "得意洋洋", txt: "今年做什麼都順手得讓自己也驚訝，不用太用力奔跑，好運就會主動小碎步跟上你！", item: "好運御守", color: "向日葵黃" },
-  { kw: "綿綿福氣", txt: "願 2027 年的日子像棉花糖和海風一樣輕盈柔軟，吃得香、睡得甜，所有小願望悄悄發芽。", item: "雲朵毛球", color: "柔霧奶白" },
-  { kw: "吉羊護體", txt: "新的一年自帶『防雷小結界』，煩心事自動繞道，每天都有值得嘴角上揚的小確幸！", item: "微笑胸章", color: "薄荷青綠" }
+  { kw: "平安喜樂", txt: "吃得香、睡得好、煩惱全消，就是 2027 年最棒的超級大吉！", item: "小羊抱枕", color: "珊瑚暖橘" }
 ];
 
 const SHEEP_LINES = [
-  { text: "咩～2027 羊年平安！", icon: "mdi:sheep", color: "#D97706" },
-  { text: "羊羊得意，好運滿滿", icon: "mdi:clover", color: "#10B981" },
-  { text: "願你每天都睡得香甜", icon: "mdi:weather-night", color: "#6366F1" },
-  { text: "2027 一切順利，財運旺！", icon: "mdi:cash-multiple", color: "#F59E0B" },
-  { text: "海風吹來滿滿的祝福", icon: "mdi:weather-windy-variant", color: "#0EA5E9" },
-  { text: "咩～2027 羊年把所有煩惱都吃掉！", icon: "mdi:cookie", color: "#C2410C" },
-  { text: "海風吹呀吹，吹來一整年的好運氣", icon: "mdi:waves", color: "#2B6CB0" },
-  { text: "丁未羊年，願你被世界溫柔抱緊", icon: "mdi:sheep", color: "#B45309" },
-  { text: "2027 一切順利，好事正在路上奔向你", icon: "ph:sparkle-fill", color: "#F59E0B" }
+  "咩～2027 羊年平安！",
+  "羊羊得意，好運滿滿",
+  "願你每天都睡得香甜",
+  "2027 一切順利，財運旺！",
+  "海風吹來滿滿的祝福"
 ];
 
 /* =========================================================================
-   手寫信智慧排版器：保護表情與顏文字永遠留在同一行
+   手寫信智慧排版器：保護表情與顏文字同行（相容舊版 iOS Safari，不切斷 ☘️2027）
    ========================================================================= */
 function escapeHtml(str) {
   return str
@@ -256,16 +248,18 @@ function escapeHtml(str) {
 
 function formatLetterHTML(rawText) {
   const lines = rawText.split("\n");
+  const emojiUnit = "(?:[\\p{Extended_Pictographic}\\u{1F3FB}-\\u{1F3FF}\\uFE0F\\u200D]+)";
+  const leadingEmojiRe = new RegExp(`^(${emojiUnit}\\s?(?:\\d+|[^\\s<]{1,2}))`, "u");
+  const trailingEmojiRe = new RegExp(`([^\\s<>]{1,2}\\s?${emojiUnit})`, "gu");
+
   return lines.map((line) => {
     let safe = escapeHtml(line);
-    safe = safe.replace(
-      /^((?:[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}\uFE0F\u200D]+)\s?[^\s<]{1,3})/u,
-      '<span class="keep-together">$1</span>'
-    );
-    safe = safe.replace(
-      /(?<!<span class="keep-together">)([^\s<>]{1,2}\s?(?:[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}\uFE0F\u200D]+))/gu,
-      '<span class="keep-together">$1</span>'
-    );
+    safe = safe.replace(leadingEmojiRe, '<span class="keep-together">$1</span>');
+    safe = safe.replace(trailingEmojiRe, (match, p1, offset, full) => {
+      const before = full.slice(Math.max(0, offset - 28), offset);
+      if (before.endsWith('<span class="keep-together">')) return match;
+      return `<span class="keep-together">${p1}</span>`;
+    });
     safe = safe.replace(
       /([^\s<>]{1,2}\s?(?:☆ﾐ\(o\*･ω･\)ﾉ|&gt;&lt;))/g,
       '<span class="keep-together">$1</span>'
@@ -369,23 +363,30 @@ function getOut() {
 
 function startWarmAudioExperience() {
   ensureAudioCtx();
-  if (audioStarted) return;
-  audioStarted = true;
+  if (!audioStarted) {
+    audioStarted = true;
+    startOceanWavesAndBreeze();
+    bgmAudio.volume = 0.95;
 
-  // 1. 啟動獨立清晰的海浪拍岸聲與海岸微風聲
-  startOceanWavesAndBreeze();
+    let fallbackTriggered = false;
+    const triggerFallback = () => {
+      if (fallbackTriggered) return;
+      fallbackTriggered = true;
+      startWarmElectricPianoFallback();
+    };
+    const sourceEl = bgmAudio.querySelector("source");
+    if (sourceEl) sourceEl.addEventListener("error", triggerFallback, { once: true });
+    bgmAudio.addEventListener("error", triggerFallback, { once: true });
+  }
 
-  // 2. 播放梁靜茹《暖暖》（volume 0.95），預覽找不到 mp3 時啟動響亮溫暖電鋼琴備援
-  bgmAudio.volume = 0.95;
-  let fallbackTriggered = false;
-  const triggerFallback = () => {
-    if (fallbackTriggered) return;
-    fallbackTriggered = true;
-    startWarmElectricPianoFallback();
-  };
-  bgmAudio.addEventListener("error", triggerFallback, { once: true });
-  const p = bgmAudio.play();
-  if (p !== undefined) p.catch(triggerFallback);
+  if (bgmAudio.paused && !fallbackBgmTimer) {
+    const p = bgmAudio.play();
+    if (p !== undefined) {
+      p.catch(() => {
+        if (bgmAudio.error) startWarmElectricPianoFallback();
+      });
+    }
+  }
 }
 
 function startOceanWavesAndBreeze() {
@@ -547,7 +548,6 @@ function playArpeggio(notes, gap = 70, vol = 0.32) {
   });
 }
 
-// 開場點擊：響亮清澈夢幻豎琴上行和弦（gain 0.65）
 function playIntroHarpChord() {
   const notes = [392.0, 493.88, 587.33, 783.99, 987.77, 1174.66];
   notes.forEach((f, i) => {
@@ -555,14 +555,12 @@ function playIntroHarpChord() {
   });
 }
 
-// 3 -> 2 -> 1 倒數：高頻晶亮鐘鳴 + 低頻心跳重低音咚聲（gain 0.75~0.85）
 function playCountdownBeat(sec) {
   const out = getOut();
   if (!audioCtx || !out) return;
   const now = audioCtx.currentTime;
   const chimeFreq = sec === 1 ? 1046.5 : (sec === 2 ? 783.99 : 659.25);
 
-  // 高頻晶亮鐘鳴
   [chimeFreq, chimeFreq * 1.5].forEach((f, idx) => {
     const osc = audioCtx.createOscillator();
     const g = audioCtx.createGain();
@@ -577,7 +575,6 @@ function playCountdownBeat(sec) {
     osc.stop(now + 0.65);
   });
 
-  // 低頻心跳重低音咚聲
   const bass = audioCtx.createOscillator();
   const bGain = audioCtx.createGain();
   bass.type = "sine";
@@ -591,7 +588,6 @@ function playCountdownBeat(sec) {
   bass.stop(now + 0.34);
 }
 
-// 數到 2027 瞬間：華麗新年歡慶號角和弦與大鐘聲
 function playNewYearFanfare() {
   const chord = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
   chord.forEach((f, i) => {
@@ -599,13 +595,11 @@ function playNewYearFanfare() {
   });
 }
 
-// 煙火音效：升空咻聲（gain 0.45）+ 高空厚實轟鳴與清脆劈啪火花聲（gain 0.75~0.9）
 function playFireworkPop() {
   const out = getOut();
   if (!audioCtx || !out) return;
   const now = audioCtx.currentTime;
 
-  // 1. 升空咻聲（帶通雜訊上掃）
   const whooshLen = Math.floor(audioCtx.sampleRate * 0.16);
   const wBuf = audioCtx.createBuffer(1, whooshLen, audioCtx.sampleRate);
   const wData = wBuf.getChannelData(0);
@@ -627,7 +621,6 @@ function playFireworkPop() {
   wGain.connect(out);
   wSrc.start(now);
 
-  // 2. 高空厚實轟鳴低音重擊
   const boomAt = now + 0.08;
   const subOsc = audioCtx.createOscillator();
   const subGain = audioCtx.createGain();
@@ -641,7 +634,6 @@ function playFireworkPop() {
   subOsc.start(boomAt);
   subOsc.stop(boomAt + 0.42);
 
-  // 3. 清脆多段劈啪火花聲
   const crackLen = Math.floor(audioCtx.sampleRate * 0.48);
   const cBuf = audioCtx.createBuffer(1, crackLen, audioCtx.sampleRate);
   const cData = cBuf.getChannelData(0);
@@ -720,15 +712,29 @@ function playBambooRattle() {
   });
 }
 
+// 切回瀏覽器或輕點畫面時自動恢復音訊與《暖暖》播放
 ["pointerdown", "touchstart", "click"].forEach((evt) => {
   document.addEventListener(evt, () => {
-    if (audioStarted) ensureAudioCtx();
+    if (audioStarted) {
+      ensureAudioCtx();
+      if (bgmAudio.paused && !fallbackBgmTimer) {
+        bgmAudio.play().catch(() => {});
+      }
+    }
   }, { passive: true });
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && audioStarted) {
+    ensureAudioCtx();
+    if (bgmAudio.paused && !fallbackBgmTimer) {
+      bgmAudio.play().catch(() => {});
+    }
+  }
 });
 
 document.getElementById("musicStatusBtn").addEventListener("click", () => {
   startWarmAudioExperience();
-  ensureAudioCtx();
   showToast("暖暖旋律陪伴中，這份溫暖不會關掉喔", "mdi:music-note");
 });
 
@@ -851,7 +857,6 @@ function launch101FireworkShow() {
     spawn101Burst(rx, ry, 40);
   }, 1150);
 
-  // 約 2.5 秒後柔和浮現手動進入按鈕，絕不自動跳轉
   clearTimeout(revealBtnTimer);
   revealBtnTimer = setTimeout(() => {
     manualEnterWrap.classList.remove("hidden");
@@ -1169,21 +1174,11 @@ function bindSheep(btnId, bubbleId) {
     btn.classList.remove("sheep-hop");
     void btn.offsetWidth;
     btn.classList.add("sheep-hop");
-
-    const pick = SHEEP_LINES[Math.floor(Math.random() * SHEEP_LINES.length)];
-    if (pick.icon) {
-      const iconHtml = `<iconify-icon icon="${pick.icon}" width="13" height="13" style="color: ${pick.color};"></iconify-icon>`;
-      const m = pick.text.match(/^(.*?)(\S{2}[！。？]?)$/);
-      if (m) {
-        bubble.innerHTML = `${escapeHtml(m[1])}<span class="keep-together">${escapeHtml(m[2])} ${iconHtml}</span>`;
-      } else {
-        bubble.innerHTML = `${escapeHtml(pick.text)} ${iconHtml}`;
-      }
-    } else {
-      bubble.textContent = pick.text;
-    }
+    bubble.textContent = SHEEP_LINES[Math.floor(Math.random() * SHEEP_LINES.length)];
   });
 }
+bindSheep("sheepLeftBtn", "sheepLeftBubble");
+bindSheep("sheepRightBtn", "sheepRightBubble");
 
 /* =========================================================================
    安全彈窗開關工具（強制歸零頂部捲動）
@@ -1335,7 +1330,7 @@ demoUnlockBtn.addEventListener("click", () => {
 });
 
 /* =========================================================================
-   步驟二 & 三：滑動慢慢鬆開立體蝴蝶結（Pointer Events 專屬）-> 3D 火漆印章
+   步驟二 & 三：滑動慢慢鬆開立體蝴蝶結 -> 3D 火漆印章
    ========================================================================= */
 const unwrapModal = document.getElementById("unwrapModal");
 const unboxCard = document.getElementById("unboxCard");
@@ -1454,11 +1449,11 @@ ribbonThumb.addEventListener("pointerdown", (e) => {
 ribbonThumb.addEventListener("pointermove", (e) => {
   if (!isDraggingRibbon) return;
   const maxLeft = ribbonTrack.clientWidth - ribbonThumb.clientWidth - 4;
-  let nextLeft = Math.max(4, Math.min(maxLeft, e.clientX - ribbonStartX));
+  const nextLeft = Math.max(4, Math.min(maxLeft, e.clientX - ribbonStartX));
   ribbonThumb.style.left = `${nextLeft}px`;
   ribbonFill.style.width = `${nextLeft + 40}px`;
 
-  const ratio = (nextLeft - 4) / (maxLeft - 4);
+  const ratio = (nextLeft - 4) / Math.max(1, maxLeft - 4);
   updateBowUntieVisual(ratio);
 
   const step = Math.floor(ratio * 7);
@@ -1761,7 +1756,7 @@ window.addEventListener("resize", () => {
   resizeOceanCanvas();
 });
 
-window.onload = function () {
+window.addEventListener("load", () => {
   resize101Canvas();
   resizeMainFx();
   resizeOceanCanvas();
@@ -1771,4 +1766,4 @@ window.onload = function () {
   loopOceanCanvas();
   startAutoCoastalBreeze();
   setTimeout(ensureCloverIconsRendered, 1200);
-};
+});
