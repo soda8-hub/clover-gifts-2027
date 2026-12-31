@@ -32,7 +32,7 @@
 </head>
 <body>
 
-  <!-- 背景音樂：梁靜茹《暖暖》（無靜音鍵） -->
+  <!-- 背景音樂：梁靜茹《暖暖》（循環重播、無靜音鍵） -->
   <audio id="bgmAudio" loop preload="auto">
     <source src="music/nuan-nuan.mp3" type="audio/mpeg" />
   </audio>
@@ -122,7 +122,7 @@
   </section>
 
   <!-- =========================================================================
-       2. 主世界：暖陽日出天空 -> 上方海邊願望樹(5女孩) -> 下方湛藍海面(黃文澔) -> 沙灘小羊
+       2. 主世界：暖陽日出天空 -> 上方海邊願望樹叢(5棵樹) -> 下方湛藍海面(黃文澔) -> 沙灘小羊
        ========================================================================= -->
   <main id="mainWorld" class="opacity-0 transition-opacity duration-1000">
     <!-- 主畫面煙火粒子層（絕不攔截點擊） -->
@@ -189,7 +189,7 @@
 
       <!-- 副標題 -->
       <p class="relative z-20 text-xs sm:text-sm text-[#7A4B3A] mt-1.5 px-4 leading-relaxed text-balance">
-        <span class="block">海邊願望樹與蔚藍海面上，藏著給六位重要朋友的專屬禮物。</span>
+        <span class="block">海邊願望樹叢與蔚藍海面上，藏著給六位重要朋友的專屬禮物。</span>
         <span class="block">點點天空放煙火、收集幸運草，找到你的名字拆開祝福吧</span>
       </p>
 
@@ -221,62 +221,49 @@
       </div>
     </header>
 
-    <!-- Zone B：上方暖金沙灘與海邊願望樹（5 位女孩禮物盒，2-1-2 錯落掛樹上） -->
+    <!-- Zone B：上方暖金沙灘與海邊願望樹叢（5 棵專屬願望樹，每份禮物確實掛在樹枝上） -->
     <section class="upper-beach-bg relative z-20 w-full pt-2 pb-10 overflow-hidden">
       <!-- 自動飄過的微風線與花葉 -->
       <div class="wind-wisp top-10" style="--wdur: 10s; --wdelay: 0s;">
         <svg width="90" height="16" viewBox="0 0 90 16" fill="none"><path d="M2,10 Q28,2 56,9 T88,6" stroke="rgba(255,255,255,0.65)" stroke-width="1.6" stroke-linecap="round"/></svg>
       </div>
-      <div class="wind-wisp top-44" style="--wdur: 13s; --wdelay: -4s;">
+      <div class="wind-wisp top-52" style="--wdur: 13s; --wdelay: -4s;">
         <svg width="75" height="14" viewBox="0 0 75 14" fill="none"><path d="M2,8 Q24,14 48,6 T73,8" stroke="rgba(255,255,255,0.55)" stroke-width="1.4" stroke-linecap="round"/></svg>
       </div>
       <div class="breeze-leaf top-16 text-emerald-500/75" style="--ldur: 12s; --ldelay: -1s;"><iconify-icon icon="mdi:leaf" width="16" height="16"></iconify-icon></div>
-      <div class="breeze-leaf top-36 text-rose-400/75" style="--ldur: 15s; --ldelay: -6s;"><iconify-icon icon="mdi:flower-tulip" width="15" height="15"></iconify-icon></div>
-      <div class="breeze-leaf top-56 text-amber-500/75" style="--ldur: 13.5s; --ldelay: -9s;"><iconify-icon icon="mdi:clover" width="14" height="14"></iconify-icon></div>
+      <div class="breeze-leaf top-44 text-rose-400/75" style="--ldur: 15s; --ldelay: -6s;"><iconify-icon icon="mdi:flower-tulip" width="15" height="15"></iconify-icon></div>
+      <div class="breeze-leaf top-72 text-amber-500/75" style="--ldur: 13.5s; --ldelay: -9s;"><iconify-icon icon="mdi:clover" width="14" height="14"></iconify-icon></div>
 
-      <div class="relative max-w-lg mx-auto px-3">
+      <div class="relative max-w-lg mx-auto px-2 sm:px-3">
         <!-- 區塊小標 -->
-        <div class="text-center mb-2">
+        <div class="text-center mb-3">
           <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/85 border border-amber-200/90 shadow-xs text-[11px] font-bold text-[#6E3F2E] whitespace-nowrap">
-            <iconify-icon icon="mdi:tree" width="15" height="15" class="text-emerald-600"></iconify-icon>
-            <span>海邊暖陽願望樹・輕點名字拆開專屬禮物</span>
+            <iconify-icon icon="mdi:pine-tree" width="15" height="15" class="text-emerald-600"></iconify-icon>
+            <span>海邊暖陽願望樹叢・輕點樹上的禮物拆開祝福</span>
           </span>
         </div>
 
-        <!-- 願望樹本體 + 2-1-2 錯落禮物盒容器 -->
-        <div class="relative w-full min-h-[385px] flex flex-col items-center justify-start pt-4">
-          <svg class="pointer-events-none absolute inset-x-0 top-0 w-full h-[385px] drop-shadow-[0_12px_20px_rgba(120,72,38,0.14)]" viewBox="0 0 420 390" fill="none" preserveAspectRatio="xMidYMax meet">
-            <ellipse cx="210" cy="366" rx="135" ry="18" fill="#D4A36A" opacity="0.45"/>
-            <path d="M192,365 C195,310 198,260 194,215 L226,215 C222,260 225,310 228,365 Z" fill="#8A5A3B"/>
-            <path d="M204,250 Q160,210 118,185" stroke="#8A5A3B" stroke-width="11" stroke-linecap="round"/>
-            <path d="M216,245 Q260,205 302,180" stroke="#8A5A3B" stroke-width="11" stroke-linecap="round"/>
-            <path d="M208,225 Q210,170 210,130" stroke="#8A5A3B" stroke-width="10" stroke-linecap="round"/>
-            <g class="tree-canopy-sway">
-              <circle cx="115" cy="155" r="72" fill="#5D9E72"/>
-              <circle cx="305" cy="155" r="72" fill="#5D9E72"/>
-              <circle cx="210" cy="112" r="88" fill="#6BB280"/>
-              <circle cx="152" cy="108" r="64" fill="#7AC28E"/>
-              <circle cx="268" cy="108" r="64" fill="#7AC28E"/>
-              <circle cx="210" cy="156" r="78" fill="#68AD7D"/>
-              <circle cx="130" cy="195" r="56" fill="#549168"/>
-              <circle cx="290" cy="195" r="56" fill="#549168"/>
-              <circle cx="155" cy="78" r="5" fill="#FDE68A" opacity="0.85"/>
-              <circle cx="262" cy="84" r="4.5" fill="#FBCFE8" opacity="0.85"/>
-              <circle cx="102" cy="148" r="4" fill="#FEF08A" opacity="0.8"/>
-              <circle cx="322" cy="146" r="4.5" fill="#FDE68A" opacity="0.85"/>
-            </g>
+        <!-- 5 棵相連海邊願望樹叢（2 - 1 - 2 錯落立體排列，背景草坡串聯成一叢） -->
+        <div class="relative w-full max-w-[392px] mx-auto pt-1 pb-2">
+          <!-- 背景柔和沙丘與低矮海濱樹叢剪影（串聯五棵樹成為一整叢） -->
+          <svg class="pointer-events-none absolute inset-x-0 bottom-2 w-full h-[360px] opacity-45" viewBox="0 0 400 360" fill="none" preserveAspectRatio="none">
+            <ellipse cx="200" cy="180" rx="175" ry="118" fill="#89C494" opacity="0.35" />
+            <path d="M12,330 Q95,245 200,268 T388,325 L388,360 L12,360 Z" fill="#E3B980" opacity="0.55" />
+            <circle cx="58" cy="240" r="36" fill="#6AA87B" opacity="0.45" />
+            <circle cx="342" cy="245" r="38" fill="#6AA87B" opacity="0.45" />
+            <circle cx="200" cy="272" r="46" fill="#5D9E72" opacity="0.35" />
           </svg>
 
-          <!-- 5 位女孩禮物盒 -->
-          <div class="relative z-20 w-full max-w-[360px] flex flex-col gap-3 pt-4">
-            <div id="treeRowTop" class="flex items-start justify-around px-2"></div>
-            <div id="treeRowMid" class="flex items-start justify-center"></div>
-            <div id="treeRowBottom" class="flex items-start justify-between px-4"></div>
+          <!-- 五棵各自掛著禮物的願望樹 -->
+          <div class="relative z-20 flex flex-col items-center">
+            <div id="treeRowTop" class="w-full grid grid-cols-2 gap-1.5 sm:gap-3 justify-items-center"></div>
+            <div id="treeRowMid" class="w-full flex justify-center -mt-3"></div>
+            <div id="treeRowBottom" class="w-full grid grid-cols-2 gap-1.5 sm:gap-3 justify-items-center -mt-3"></div>
           </div>
         </div>
 
         <!-- 溫柔往下探索提示 -->
-        <div class="mt-2 text-center">
+        <div class="mt-3 text-center">
           <p class="gentle-bounce inline-flex items-center gap-1 text-[11px] font-bold text-[#7A4B3A]/85">
             <iconify-icon icon="mdi:chevron-double-down" width="15" height="15"></iconify-icon>
             <span>沿著沙灘往下走，看看海面上的漂流小船</span>
@@ -312,7 +299,7 @@
       </svg>
     </section>
 
-    <!-- Zone D：底部暖沙灘與兩隻可愛互動小羊 -->
+    <!-- Zone D：底部暖沙灘與兩隻可愛互動小羊（點氣泡或點小羊皆可觸發） -->
     <footer class="pier-footer-bg relative z-20 w-full pt-5 pb-10 px-3 overflow-hidden">
       <div class="max-w-lg mx-auto">
         <div class="text-center mb-3">
@@ -323,12 +310,13 @@
         </div>
 
         <div class="grid grid-cols-2 gap-3 items-end">
+          <!-- 左側小羊 -->
           <div class="flex flex-col items-center">
-            <div id="sheepLeftBubble"
-                 class="mb-2 px-3 py-1.5 rounded-2xl bg-white/95 border border-amber-200 text-[11px] font-bold text-[#6E3F2E] shadow-sm text-center max-w-[155px] leading-snug text-balance">
+            <button id="sheepLeftBubble" type="button"
+                    class="mb-2 px-3 py-1.5 rounded-2xl bg-white/95 border border-amber-200 text-[11px] font-bold text-[#6E3F2E] shadow-sm text-center max-w-[160px] min-h-[34px] leading-snug text-balance active:scale-95 transition">
               咩～2027 羊年平安！
-            </div>
-            <button id="sheepLeftBtn" type="button" class="focus:outline-none active:scale-95 transition" aria-label="左側沙灘小羊">
+            </button>
+            <button id="sheepLeftBtn" type="button" class="p-2 focus:outline-none active:scale-95 transition" aria-label="左側沙灘小羊">
               <svg class="w-20 h-16 drop-shadow-sm" viewBox="0 0 90 72" fill="none">
                 <ellipse cx="45" cy="66" rx="26" ry="5" fill="#C99862" opacity="0.45"/>
                 <rect x="30" y="48" width="5" height="15" rx="2.5" fill="#5C4033"/>
@@ -346,12 +334,13 @@
             </button>
           </div>
 
+          <!-- 右側小羊 -->
           <div class="flex flex-col items-center">
-            <div id="sheepRightBubble"
-                 class="mb-2 px-3 py-1.5 rounded-2xl bg-white/95 border border-amber-200 text-[11px] font-bold text-[#6E3F2E] shadow-sm text-center max-w-[155px] leading-snug text-balance">
+            <button id="sheepRightBubble" type="button"
+                    class="mb-2 px-3 py-1.5 rounded-2xl bg-white/95 border border-amber-200 text-[11px] font-bold text-[#6E3F2E] shadow-sm text-center max-w-[160px] min-h-[34px] leading-snug text-balance active:scale-95 transition">
               2027 一切順利，財運旺！
-            </div>
-            <button id="sheepRightBtn" type="button" class="focus:outline-none active:scale-95 transition" aria-label="右側沙灘小羊">
+            </button>
+            <button id="sheepRightBtn" type="button" class="p-2 focus:outline-none active:scale-95 transition" aria-label="右側沙灘小羊">
               <svg class="w-20 h-16 drop-shadow-sm" viewBox="0 0 90 72" fill="none">
                 <ellipse cx="45" cy="66" rx="26" ry="5" fill="#C99862" opacity="0.45"/>
                 <rect x="31" y="48" width="5" height="15" rx="2.5" fill="#5C4033"/>
@@ -434,7 +423,6 @@
         <span>解鎖禮物盒</span>
       </button>
 
-      <!-- 預覽模式專用快速試開（DEMO_MODE 為 false 時自動隱藏） -->
       <button id="demoUnlockBtn" type="button"
               class="hidden w-full min-h-[40px] mt-2 py-2 rounded-xl bg-amber-100/90 text-[#6E3F2E] font-bold text-[11px] active:scale-95 transition inline-flex items-center justify-center gap-1.5">
         <iconify-icon icon="mdi:key-variant" width="14" height="14"></iconify-icon>
@@ -455,7 +443,6 @@
       <p id="unboxSubtitle" class="text-xs font-bold mb-1">解鎖成功</p>
       <h3 id="unboxTitle" class="font-serif-tc text-xl font-bold text-[#4A2C20] mb-3 text-balance">慢慢鬆開專屬蝴蝶結</h3>
 
-      <!-- 步驟 1：立體 SVG 蝴蝶結禮物盒 + 滑動條 -->
       <div id="ribbonStage">
         <div class="relative w-44 h-40 mx-auto mb-3 flex items-center justify-center">
           <svg id="bowGiftSvg" viewBox="0 0 200 180" class="w-full h-full overflow-visible drop-shadow-md">
@@ -497,7 +484,6 @@
         </div>
       </div>
 
-      <!-- 步驟 2：超逼真 3D 立體火漆印章信封 -->
       <div id="sealStage" class="hidden pt-2">
         <div class="envelope-3d-scene mb-5">
           <div id="envelopeBody" class="envelope-body">
@@ -576,7 +562,6 @@
     <div id="letterFrame" class="modal-card-center relative rounded-3xl bg-[#FFFBF2] border-2 shadow-2xl overflow-hidden">
       <div id="letterSoftTint" class="absolute inset-0 pointer-events-none opacity-45 z-0"></div>
 
-      <!-- 合照剪影背景 -->
       <div class="pointer-events-none absolute inset-x-0 bottom-0 h-60 flex items-end justify-center overflow-hidden opacity-[0.13] z-0">
         <img id="customSilhouetteImg" src="" alt="合照剪影" class="hidden max-h-full w-auto object-contain" style="filter: brightness(0) contrast(1.2);" />
         <svg id="defaultSilhouette" class="w-64 h-48" viewBox="0 0 260 180" fill="none">
@@ -587,7 +572,6 @@
         </svg>
       </div>
 
-      <!-- 頂部信箋標頭 -->
       <div class="relative z-10 flex items-center justify-between px-4 pt-3.5 pb-2.5 border-b border-black/5 bg-[#FFFBF2]/90">
         <div id="letterHeaderTag" class="flex items-center gap-1.5 text-xs font-bold">
           <span id="letterHeaderIcon"></span>
@@ -598,23 +582,17 @@
         </button>
       </div>
 
-      <!-- 信箋主體 -->
       <div class="relative z-10 px-4 sm:px-5 py-4">
         <div id="letterPaperBox" class="letter-paper rounded-2xl border p-4 sm:p-5 shadow-sm">
-          <!-- 右上角：2027 丁未羊年專屬復古郵戳 -->
           <div class="pointer-events-none absolute right-3 top-3 w-[72px] h-[72px] rounded-full border-2 border-dashed border-rose-400/60 flex flex-col items-center justify-center rotate-12 opacity-85 bg-[#FFFDF7]/65">
             <span class="text-[8px] font-bold text-rose-500/85 tracking-tighter leading-none">2027.01.01</span>
             <iconify-icon icon="mdi:sheep" width="16" height="16" class="text-rose-500 my-0.5"></iconify-icon>
             <span class="text-[8.5px] font-bold text-rose-600/90 leading-none">丁未羊年寄出</span>
           </div>
 
-          <!-- 左上角手寫稱呼 -->
           <div id="letterSalutation" class="font-handwriting text-lg sm:text-xl font-bold mb-3.5 pr-20 flex items-center gap-1.5"></div>
-
-          <!-- 手寫體正文 -->
           <div id="letterBody" class="letter-body font-handwriting"></div>
 
-          <!-- 極簡羊年分隔線 -->
           <div class="mt-5 pt-3 border-t border-dashed border-amber-800/15 flex items-center justify-center gap-2 text-amber-700/50">
             <iconify-icon icon="mdi:clover" width="13" height="13"></iconify-icon>
             <iconify-icon icon="mdi:sheep" width="15" height="15"></iconify-icon>
@@ -635,7 +613,6 @@
             <iconify-icon icon="mdi:sheep" width="16" height="16" class="text-amber-700"></iconify-icon>
           </p>
 
-          <!-- 互動竹籤筒舞台 -->
           <div id="fortuneTubeBox" class="relative z-10 flex flex-col items-center">
             <div id="shakeStatusPill"
                  class="mb-2 px-3 py-1 rounded-full bg-white/95 border border-amber-200 text-[11px] font-bold text-[#7A4B3A] shadow-xs inline-flex items-center gap-1 text-balance">
@@ -763,7 +740,6 @@
             </div>
           </div>
 
-          <!-- 抽出的幸運籤卡 -->
           <div id="fortuneResultBox" class="hidden relative z-10">
             <div id="fortuneCardStyled" class="relative rounded-2xl p-4 border-2 text-center shadow-sm overflow-hidden">
               <div class="pointer-events-none absolute right-2.5 top-2.5 px-1.5 py-0.5 rounded border border-rose-500/75 text-[9px] font-black text-rose-600 rotate-6 bg-white/85">
@@ -787,7 +763,6 @@
           </div>
         </div>
 
-        <!-- 底部互動按鈕 -->
         <div class="mt-4 flex gap-2">
           <button id="warmShowerBtn" type="button"
                   class="flex-1 min-h-[44px] py-2.5 rounded-2xl text-white font-bold text-xs shadow-md active:scale-95 transition inline-flex items-center justify-center gap-1.5">
