@@ -9,10 +9,10 @@ const MY_BIRTHDAY = 20050812;
    ========================================================================= */
 const AUDIO_VOLUME = {
   bgm: 0.35,       // 梁靜茹《暖暖》背景音樂音量（範圍 0.0 ~ 1.0，建議 0.35 ~ 0.55）
-  waveMin: 0.30,   // 海浪退潮時的最小音量（建議 0.15 ~ 0.60）
-  waveMax: 0.68,   // 海浪拍岸時的最大音量（建議 0.40 ~ 1.00）
-  windMin: 0.22,   // 海風輕拂時的最小音量（建議 0.10 ~ 0.50）
-  windMax: 0.48,   // 海風吹起時的最大音量（建議 0.30 ~ 0.90）
+  waveMin: 0.45,   // 海浪退潮時的最小音量（建議 0.15 ~ 0.60）
+  waveMax: 0.75,   // 海浪拍岸時的最大音量（建議 0.40 ~ 1.00）
+  windMin: 0.30,   // 海風輕拂時的最小音量（建議 0.10 ~ 0.50）
+  windMax: 0.70,   // 海風吹起時的最大音量（建議 0.30 ~ 0.90）
   sfxMaster: 1.5,  // 倒數、煙火、拆禮物、搖籤等互動音效總音量
 };
 
@@ -32,7 +32,6 @@ const FRIENDS_DATA = [
     waxPalette: ["#F08CA8", "#B83558", "#6B122C"],
     frontIcon: "mdi:butterfly",
     backIcon: "mdi:heart",
-    // 如需放上合照去背剪影，請填入路徑如 "images/jieru-silhouette.png"
     silhouetteImage: "",
     // ===== 可在此確認或微調信件文字 =====
     letter: `2027的第一天是我們認識的第1982天呢🫶🏻
@@ -233,11 +232,18 @@ const FRIENDS_DATA = [
   }
 ];
 
+// 10 支不重複洗牌小驚喜籤池（保證每次抽出都不同，絕不連續撞詞）
 const BONUS_LOTS = [
   { kw: "羊羊得意", txt: "2027 丁未羊年，你許下的小願望會在意想不到的時刻悄悄實現！", item: "金色幸運幣", color: "晨曦暖金" },
   { kw: "吉星高照", txt: "今天起好運值自動加滿，出門遇見好天氣，做事遇見好隊友！", item: "四葉草書籤", color: "翡翠嫩綠" },
   { kw: "暖暖相伴", txt: "不管忙碌或悠閒，身邊總有真心懂你的人陪你大笑。", item: "溫暖圍巾", color: "奶油杏色" },
-  { kw: "平安喜樂", txt: "吃得香、睡得好、煩惱全消，就是 2027 年最棒的超級大吉！", item: "小羊抱枕", color: "珊瑚暖橘" }
+  { kw: "平安喜樂", txt: "吃得香、睡得好、煩惱全消，就是 2027 年最棒的超級大吉！", item: "小羊抱枕", color: "珊瑚暖橘" },
+  { kw: "三陽開泰", txt: "所有卡關的煩惱都在新年第一天迎刃而解，接下來一路開朗順心！", item: "向日葵吊飾", color: "陽光鵝黃" },
+  { kw: "財源滾滾", txt: "2027 年荷包滿滿不漏財，意外的小確幸和好機會主動找上門！", item: "招財御守", color: "焦糖琥珀" },
+  { kw: "綿綿福氣", txt: "好運像軟綿綿的小羊雲朵一樣圍繞著你，走到哪裡都被溫柔對待。", item: "雲朵馬克杯", color: "奶霜米白" },
+  { kw: "吉羊護體", txt: "小人與衰運自動退散，今年怎麼選都剛好踩在最順利的那條路上！", item: "水晶手鍊", color: "薄荷湖水綠" },
+  { kw: "心想事成", txt: "心裡偷偷期待的那件事，今年會悄悄發芽，給你一個超棒的驚喜！", item: "許願流星燈", color: "柔霧粉橘" },
+  { kw: "好運連連", txt: "搶票順利、排隊超快、想吃的剛好都有位子，2027 幸運值拉滿！", item: "三葉草徽章", color: "晴朗天藍" }
 ];
 
 // 沙灘小羊隨機祝福池（點擊保證切換不同句，且左右兩隻絕不重複）
@@ -351,7 +357,6 @@ let fallbackBgmTimer = null;
 let ambientStarted = false;
 const bgmAudio = document.getElementById("bgmAudio");
 
-// 雙重確保《暖暖》播完後無縫繼續重播
 bgmAudio.loop = true;
 bgmAudio.addEventListener("ended", () => {
   bgmAudio.currentTime = 0;
@@ -431,14 +436,13 @@ function startOceanWavesAndBreeze() {
   if (ambientStarted || !audioCtx) return;
   ambientStarted = true;
   try {
-    // 獨立環境音壓縮保護，避免大音量破音
     const ambientComp = audioCtx.createDynamicsCompressor();
     ambientComp.threshold.value = -8;
     ambientComp.knee.value = 12;
     ambientComp.ratio.value = 4;
     ambientComp.connect(audioCtx.destination);
 
-    // 1A. 海浪低頻湧動層（Brown Noise，已正規化）
+    // 1A. 海浪低頻湧動層
     const waveLen = audioCtx.sampleRate * 4;
     const waveBuf = audioCtx.createBuffer(1, waveLen, audioCtx.sampleRate);
     const wData = waveBuf.getChannelData(0);
@@ -467,7 +471,7 @@ function startOceanWavesAndBreeze() {
     waveGain.connect(ambientComp);
     waveSrc.start();
 
-    // 1B. 海浪拍岸浪花沙沙層（讓手機喇叭在播放《暖暖》時也清楚聽見浪聲）
+    // 1B. 海浪拍岸浪花沙沙層
     const surfLen = audioCtx.sampleRate * 4;
     const surfBuf = audioCtx.createBuffer(1, surfLen, audioCtx.sampleRate);
     const sData = surfBuf.getChannelData(0);
@@ -498,7 +502,7 @@ function startOceanWavesAndBreeze() {
     surfGain.connect(ambientComp);
     surfSrc.start();
 
-    // 2. 海岸微風聲（Pink Noise，已正規化並移除過度衰減）
+    // 2. 海岸微風聲
     const windLen = audioCtx.sampleRate * 5;
     const windBuf = audioCtx.createBuffer(1, windLen, audioCtx.sampleRate);
     const bData = windBuf.getChannelData(0);
@@ -529,7 +533,6 @@ function startOceanWavesAndBreeze() {
     windGain.connect(ambientComp);
     windSrc.start();
 
-    // 動態潮汐起落與海風呼吸
     const startTime = performance.now();
     function updateAmbient() {
       if (audioCtx && audioCtx.state === "running") {
@@ -541,7 +544,6 @@ function startOceanWavesAndBreeze() {
         waveFilter.frequency.setTargetAtTime(280 + wavePhase * 820, now, 0.12);
         waveGain.gain.setTargetAtTime(wGainTarget, now, 0.12);
 
-        // 浪花在波峰拍岸時特別明顯
         surfFilter.frequency.setTargetAtTime(850 + wavePhase * 1250, now, 0.12);
         surfGain.gain.setTargetAtTime(wGainTarget * (0.24 + wavePhase * 0.28), now, 0.12);
 
@@ -799,7 +801,6 @@ function playBambooRattle() {
   });
 }
 
-// 切回瀏覽器或輕點畫面時自動恢復音訊與《暖暖》播放
 ["pointerdown", "touchstart", "click"].forEach((evt) => {
   document.addEventListener(evt, () => {
     if (audioStarted) {
@@ -1120,7 +1121,6 @@ const treeRowTop = document.getElementById("treeRowTop");
 const treeRowMid = document.getElementById("treeRowMid");
 const treeRowBottom = document.getElementById("treeRowBottom");
 
-// 讓五棵樹的葉色有些微自然層次，合成一整叢海邊暖陽樹林
 const TREE_LEAF_PALETTES = [
   { dark: "#529268", mid: "#66AE7B", light: "#7CC28E" },
   { dark: "#4C8C66", mid: "#5FA579", light: "#75BC8C" },
@@ -1135,16 +1135,13 @@ function createTreeGiftNode(friend, idx) {
   wrapper.className = "grove-tree-unit";
 
   wrapper.innerHTML = `
-    <!-- 專屬海邊願望樹 SVG（每份禮物都真實垂掛在樹冠枝條內） -->
     <svg class="pointer-events-none absolute inset-0 w-full h-full drop-shadow-[0_6px_12px_rgba(120,72,38,0.13)]"
          viewBox="0 0 160 174" fill="none" aria-hidden="true">
       <ellipse cx="80" cy="162" rx="44" ry="7" fill="#C9965E" opacity="0.45"/>
-      <!-- 樹幹與分枝 -->
       <path d="M72,161 C74,136 75,112 73,90 L87,90 C85,112 86,136 88,161 Z" fill="#8A5A3B"/>
       <path d="M77,112 Q58,95 44,82" stroke="#8A5A3B" stroke-width="5" stroke-linecap="round"/>
       <path d="M83,110 Q102,93 116,80" stroke="#8A5A3B" stroke-width="5" stroke-linecap="round"/>
 
-      <!-- 隨微風搖曳的豐滿樹冠 -->
       <g class="tree-canopy-sway" style="--canopy-dur: ${5.4 + (idx % 3) * 0.7}s; --canopy-delay: ${-idx * 0.9}s;">
         <circle cx="44" cy="76" r="34" fill="${leaf.dark}"/>
         <circle cx="116" cy="76" r="34" fill="${leaf.dark}"/>
@@ -1152,9 +1149,7 @@ function createTreeGiftNode(friend, idx) {
         <circle cx="56" cy="52" r="29" fill="${leaf.light}"/>
         <circle cx="104" cy="52" r="29" fill="${leaf.light}"/>
         <circle cx="80" cy="78" r="36" fill="${leaf.mid}"/>
-        <!-- 掛禮物用的暖木橫枝 -->
         <path d="M50,62 Q80,55 110,62" stroke="#7A4E32" stroke-width="3.2" stroke-linecap="round" opacity="0.72"/>
-        <!-- 樹冠暖陽小花點綴 -->
         <circle cx="42" cy="52" r="3.4" fill="#FDE68A" opacity="0.9"/>
         <circle cx="118" cy="50" r="3.2" fill="#FBCFE8" opacity="0.9"/>
         <circle cx="80" cy="24" r="3" fill="${friend.lightBg}" opacity="0.95"/>
@@ -1162,16 +1157,13 @@ function createTreeGiftNode(friend, idx) {
       </g>
     </svg>
 
-    <!-- 精準固定在橫枝節點（top: 56px）的垂掛禮物盒 -->
     <div class="absolute top-[56px] left-1/2 -translate-x-1/2 z-20">
       <button type="button"
               class="tree-hanging-gift pointer-events-auto flex flex-col items-center group focus:outline-none"
               style="--sway-dur: ${3.8 + (idx % 3) * 0.6}s; --sway-delay: ${-idx * 0.85}s;">
-        <!-- 繫在樹枝上的小繩結與掛繩 -->
         <span class="w-2 h-2 rounded-full bg-amber-200 border border-amber-800/50 -mb-0.5 shadow-xs"></span>
         <span class="w-[1.8px] h-4 bg-amber-950/60"></span>
 
-        <!-- 禮物盒本體 -->
         <div class="relative w-12 h-11 rounded-xl shadow-md flex items-center justify-center transition-transform group-active:scale-95 border border-white/80"
              style="background: linear-gradient(135deg, ${friend.color}, ${friend.color}DD);">
           <div class="absolute inset-x-0 h-2 bg-white/35"></div>
@@ -1179,7 +1171,6 @@ function createTreeGiftNode(friend, idx) {
           <iconify-icon icon="mdi:gift" width="22" height="22" class="relative z-10 text-white drop-shadow-sm"></iconify-icon>
         </div>
 
-        <!-- 朋友名字標籤 -->
         <div class="mt-1.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/95 shadow-md border whitespace-nowrap"
              style="border-color: ${friend.color}77; color: ${friend.color};">
           <iconify-icon icon="${friend.frontIcon}" width="13" height="13"></iconify-icon>
@@ -1451,12 +1442,28 @@ document.getElementById("keyDelBtn").addEventListener("click", () => {
   playTone(260, 0.1, 0.2);
 });
 
+// iPhone 順手預先申請動作感應權限，讓進入信件後免點按鈕就能直接搖手機
+function tryPreRequestMotionPermission() {
+  if (
+    !motionListenerAttached &&
+    typeof DeviceMotionEvent !== "undefined" &&
+    typeof DeviceMotionEvent.requestPermission === "function"
+  ) {
+    DeviceMotionEvent.requestPermission()
+      .then((res) => {
+        if (res === "granted") attachMotionListener();
+      })
+      .catch(() => {});
+  }
+}
+
 function verifyPassword() {
   if (!currentFriend) return;
   const expected = Number(currentFriend.birthday) + MY_BIRTHDAY;
   const entered = parseInt(pwdInput.value.trim(), 10);
 
   if (entered === expected) {
+    tryPreRequestMotionPermission();
     playArpeggio([523.25, 659.25, 783.99, 1046.5], 65, 0.38);
     closeModalSafe(passwordModal);
     openUnboxModal(currentFriend);
@@ -1474,6 +1481,7 @@ pwdInput.addEventListener("keydown", (e) => { if (e.key === "Enter") verifyPassw
 
 demoUnlockBtn.addEventListener("click", () => {
   if (!currentFriend) return;
+  tryPreRequestMotionPermission();
   playArpeggio([523.25, 659.25, 783.99], 65, 0.36);
   closeModalSafe(passwordModal);
   openUnboxModal(currentFriend);
@@ -1508,19 +1516,265 @@ const ribbonFill = document.getElementById("ribbonFill");
 const ribbonThumb = document.getElementById("ribbonThumb");
 
 const envelopeBody = document.getElementById("envelopeBody");
-const waxSealBtn = document.getElementById("waxSealBtn");
+const waxScratchZone = document.getElementById("waxScratchZone");
+const waxScratchCanvas = document.getElementById("waxScratchCanvas");
+const waxCtx = waxScratchCanvas.getContext("2d", { willReadFrequently: true });
+const waxPeelBar = document.getElementById("waxPeelBar");
 const sealGuideText = document.getElementById("sealGuideText");
-const waxColorLight = document.getElementById("waxColorLight");
-const waxColorMid = document.getElementById("waxColorMid");
-const waxColorDark = document.getElementById("waxColorDark");
-const waxInnerLight = document.getElementById("waxInnerLight");
-const waxInnerMid = document.getElementById("waxInnerMid");
-const waxInnerDark = document.getElementById("waxInnerDark");
 
 let isDraggingRibbon = false;
 let ribbonStartX = 0;
 let lastRustleStep = 0;
+
+let isScratchingWax = false;
 let waxBroken = false;
+let waxLastPos = null;
+let lastScratchSoundAt = 0;
+let lastScratchVibAt = 0;
+let waxStrokeCount = 0;
+let currentWaxPalette = ["#F08CA8", "#B83558", "#6B122C"];
+
+// 在 Canvas 上繪製朋友專屬配色的 3D 立體火漆印章
+function drawWaxSealOnCanvas(palette) {
+  const [cLight, cMid, cDark] = palette;
+  currentWaxPalette = palette;
+  const cx = 90;
+  const cy = 90;
+
+  waxCtx.globalCompositeOperation = "source-over";
+  waxCtx.clearRect(0, 0, 180, 180);
+
+  // 1. 不規則手工融蠟外緣
+  waxCtx.beginPath();
+  const steps = 72;
+  for (let i = 0; i <= steps; i++) {
+    const ang = (Math.PI * 2 * i) / steps;
+    const r = 74 + Math.sin(ang * 3) * 2.8 + Math.cos(ang * 5 + 0.6) * 2.2 + Math.sin(ang * 7) * 1.1;
+    const x = cx + Math.cos(ang) * r;
+    const y = cy + Math.sin(ang) * r;
+    if (i === 0) waxCtx.moveTo(x, y);
+    else waxCtx.lineTo(x, y);
+  }
+  waxCtx.closePath();
+
+  const outerGrad = waxCtx.createRadialGradient(cx - 22, cy - 26, 8, cx, cy, 80);
+  outerGrad.addColorStop(0, cLight);
+  outerGrad.addColorStop(0.58, cMid);
+  outerGrad.addColorStop(1, cDark);
+  waxCtx.fillStyle = outerGrad;
+  waxCtx.fill();
+
+  // 2. 左上立體高光反光弧
+  waxCtx.beginPath();
+  waxCtx.arc(cx, cy, 62, Math.PI * 1.08, Math.PI * 1.56);
+  waxCtx.strokeStyle = "rgba(255, 255, 255, 0.36)";
+  waxCtx.lineWidth = 6;
+  waxCtx.lineCap = "round";
+  waxCtx.stroke();
+
+  // 3. 內部壓印凹槽圓面
+  waxCtx.beginPath();
+  waxCtx.arc(cx, cy, 52, 0, Math.PI * 2);
+  const innerGrad = waxCtx.createRadialGradient(cx + 16, cy + 18, 6, cx, cy, 55);
+  innerGrad.addColorStop(0, cMid);
+  innerGrad.addColorStop(0.72, cDark);
+  innerGrad.addColorStop(1, "#26090F");
+  waxCtx.fillStyle = innerGrad;
+  waxCtx.fill();
+  waxCtx.strokeStyle = "rgba(255, 255, 255, 0.22)";
+  waxCtx.lineWidth = 2.4;
+  waxCtx.stroke();
+
+  // 4. 燙金虛線細環
+  const goldGrad = waxCtx.createLinearGradient(40, 40, 140, 140);
+  goldGrad.addColorStop(0, "#FFF7D6");
+  goldGrad.addColorStop(0.5, "#F6C85F");
+  goldGrad.addColorStop(1, "#C68B2C");
+
+  waxCtx.save();
+  waxCtx.beginPath();
+  waxCtx.arc(cx, cy, 44, 0, Math.PI * 2);
+  waxCtx.setLineDash([4.5, 3.5]);
+  waxCtx.strokeStyle = goldGrad;
+  waxCtx.lineWidth = 1.8;
+  waxCtx.stroke();
+  waxCtx.restore();
+
+  // 5. 燙金 2027 字樣與四葉草浮雕
+  waxCtx.fillStyle = goldGrad;
+  waxCtx.font = "900 24px 'Noto Serif TC', serif";
+  waxCtx.textAlign = "center";
+  waxCtx.textBaseline = "middle";
+  waxCtx.fillText("2027", cx, cy - 8);
+
+  // 迷你四葉草葉片
+  const cloverY = cy + 18;
+  [
+    [-6, -4], [6, -4], [-6, 6], [6, 6]
+  ].forEach(([dx, dy]) => {
+    waxCtx.beginPath();
+    waxCtx.arc(cx + dx, cloverY + dy, 5.2, 0, Math.PI * 2);
+    waxCtx.fill();
+  });
+}
+
+// 刮除不規則蠟片形狀（讓邊緣像真的剝落撕裂）
+function eraseOrganicWaxAt(x, y) {
+  waxCtx.save();
+  waxCtx.globalCompositeOperation = "destination-out";
+  waxCtx.beginPath();
+  waxCtx.arc(x, y, 16, 0, Math.PI * 2);
+  waxCtx.fill();
+  for (let i = 0; i < 4; i++) {
+    const ox = (Math.random() - 0.5) * 20;
+    const oy = (Math.random() - 0.5) * 20;
+    const r = 6 + Math.random() * 8;
+    waxCtx.beginPath();
+    waxCtx.arc(x + ox, y + oy, r, 0, Math.PI * 2);
+    waxCtx.fill();
+  }
+  waxCtx.restore();
+}
+
+// 生成剝落飛散的小封蠟碎屑
+function spawnWaxFlakes(clientX, clientY, count = 2) {
+  for (let i = 0; i < count; i++) {
+    const flake = document.createElement("span");
+    flake.className = "wax-flake";
+    const size = 4 + Math.random() * 5;
+    flake.style.width = `${size}px`;
+    flake.style.height = `${size * (0.7 + Math.random() * 0.5)}px`;
+    flake.style.left = `${clientX + (Math.random() - 0.5) * 14}px`;
+    flake.style.top = `${clientY + (Math.random() - 0.5) * 14}px`;
+    flake.style.background = Math.random() > 0.45 ? currentWaxPalette[1] : currentWaxPalette[0];
+    flake.style.setProperty("--fx", `${(Math.random() - 0.5) * 46}px`);
+    flake.style.setProperty("--fy", `${26 + Math.random() * 38}px`);
+    flake.style.setProperty("--frot", `${(Math.random() - 0.5) * 280}deg`);
+    document.body.appendChild(flake);
+    setTimeout(() => flake.remove(), 620);
+  }
+}
+
+// 計算中心封蠟區域已被刮開的比例（取樣 4px 網格，手機極速不卡頓）
+function getWaxClearedRatio() {
+  const imgData = waxCtx.getImageData(0, 0, 180, 180).data;
+  let totalInSeal = 0;
+  let clearedInSeal = 0;
+  for (let y = 18; y <= 162; y += 4) {
+    for (let x = 18; x <= 162; x += 4) {
+      const dx = x - 90;
+      const dy = y - 90;
+      if (dx * dx + dy * dy <= 66 * 66) {
+        totalInSeal++;
+        const alpha = imgData[(y * 180 + x) * 4 + 3];
+        if (alpha < 80) clearedInSeal++;
+      }
+    }
+  }
+  return totalInSeal > 0 ? clearedInSeal / totalInSeal : 0;
+}
+
+function getCanvasPoint(e) {
+  const rect = waxScratchCanvas.getBoundingClientRect();
+  return {
+    x: ((e.clientX - rect.left) / rect.width) * 180,
+    y: ((e.clientY - rect.top) / rect.height) * 180
+  };
+}
+
+function completeWaxPeel() {
+  if (waxBroken) return;
+  waxBroken = true;
+  isScratchingWax = false;
+
+  const rect = waxScratchZone.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+
+  waxPeelBar.style.width = "100%";
+  playPaperTearAndWaxPop();
+  if (navigator.vibrate) navigator.vibrate([35, 25, 55]);
+
+  spawnWaxFlakes(cx, cy, 10);
+  waxScratchZone.classList.add("peeled-done");
+  sealGuideText.textContent = "封蠟已撕開，正在展開手寫信箋...";
+  spawnMainSparkBurst(cx, cy, 26, true);
+
+  setTimeout(() => {
+    envelopeBody.classList.add("opened");
+    playArpeggio([523.25, 659.25, 783.99, 1046.5], 65, 0.38);
+  }, 340);
+
+  setTimeout(() => {
+    closeModalSafe(unwrapModal);
+    openLetterModal(currentFriend);
+  }, 1180);
+}
+
+function handleWaxScratchMove(e) {
+  if (!isScratchingWax || waxBroken) return;
+  const pt = getCanvasPoint(e);
+
+  if (waxLastPos) {
+    const dist = Math.hypot(pt.x - waxLastPos.x, pt.y - waxLastPos.y);
+    const segs = Math.max(1, Math.ceil(dist / 7));
+    for (let i = 1; i <= segs; i++) {
+      const ix = waxLastPos.x + ((pt.x - waxLastPos.x) * i) / segs;
+      const iy = waxLastPos.y + ((pt.y - waxLastPos.y) * i) / segs;
+      eraseOrganicWaxAt(ix, iy);
+    }
+  } else {
+    eraseOrganicWaxAt(pt.x, pt.y);
+  }
+  waxLastPos = pt;
+  waxStrokeCount++;
+
+  // 節流播放撕刮聲音、掉蠟屑與微震動
+  const now = Date.now();
+  if (now - lastScratchSoundAt > 62) {
+    lastScratchSoundAt = now;
+    const rawRatio = getWaxClearedRatio();
+    const displayPct = Math.min(100, Math.round((rawRatio / 0.62) * 100));
+
+    playWaxScratchSound(displayPct / 100);
+    spawnWaxFlakes(e.clientX, e.clientY, 2);
+
+    waxPeelBar.style.width = `${displayPct}%`;
+    if (displayPct < 35) {
+      sealGuideText.textContent = `封蠟剝落中（${displayPct}%）繼續來回刮開～`;
+    } else if (displayPct < 80) {
+      sealGuideText.textContent = `快撕開囉（${displayPct}%）再刮幾下！`;
+    } else {
+      sealGuideText.textContent = `就差最後一點點（${displayPct}%）！`;
+    }
+
+    if (now - lastScratchVibAt > 120) {
+      lastScratchVibAt = now;
+      if (navigator.vibrate) navigator.vibrate(10);
+    }
+
+    if (rawRatio >= 0.62) {
+      completeWaxPeel();
+    }
+  }
+}
+
+waxScratchCanvas.addEventListener("pointerdown", (e) => {
+  if (waxBroken) return;
+  isScratchingWax = true;
+  waxLastPos = null;
+  waxScratchCanvas.setPointerCapture(e.pointerId);
+  handleWaxScratchMove(e);
+});
+
+waxScratchCanvas.addEventListener("pointermove", handleWaxScratchMove);
+
+function stopWaxScratch() {
+  isScratchingWax = false;
+  waxLastPos = null;
+}
+waxScratchCanvas.addEventListener("pointerup", stopWaxScratch);
+waxScratchCanvas.addEventListener("pointercancel", stopWaxScratch);
 
 function updateBowUntieVisual(r) {
   const knotScale = 1 - r * 0.45;
@@ -1564,14 +1818,11 @@ function openUnboxModal(friend) {
   svgBoxLidRect.setAttribute("fill", friend.color);
   ribbonFill.style.background = friend.color;
   ribbonThumb.style.background = friend.color;
+  waxPeelBar.style.background = friend.color;
+  waxPeelBar.style.width = "0%";
 
-  const [cLight, cMid, cDark] = friend.waxPalette;
-  waxColorLight.setAttribute("stop-color", cLight);
-  waxColorMid.setAttribute("stop-color", cMid);
-  waxColorDark.setAttribute("stop-color", cDark);
-  waxInnerLight.setAttribute("stop-color", cMid);
-  waxInnerMid.setAttribute("stop-color", cDark);
-  waxInnerDark.setAttribute("stop-color", "#26090F");
+  // 重繪這位朋友專屬顏色的 3D 立體火漆印章
+  drawWaxSealOnCanvas(friend.waxPalette);
 
   ribbonStage.classList.remove("hidden");
   sealStage.classList.add("hidden");
@@ -1581,9 +1832,12 @@ function openUnboxModal(friend) {
   updateBowUntieVisual(0);
 
   waxBroken = false;
+  isScratchingWax = false;
+  waxLastPos = null;
+  waxStrokeCount = 0;
   envelopeBody.classList.remove("opened");
-  waxSealBtn.classList.remove("cracking", "split");
-  sealGuideText.textContent = "輕點立體火漆印章，拆開專屬信件";
+  waxScratchZone.classList.remove("peeled-done");
+  sealGuideText.textContent = "用手指在火漆印章上來回刮一刮，把封蠟慢慢撕開";
 
   openModalSafe(unwrapModal);
 }
@@ -1620,7 +1874,7 @@ ribbonThumb.addEventListener("pointermove", (e) => {
     setTimeout(() => {
       ribbonStage.classList.add("hidden");
       sealStage.classList.remove("hidden");
-      unboxTitle.textContent = "印破火漆，拆開信封";
+      unboxTitle.textContent = "刮開火漆，撕開封口";
       unwrapModal.scrollTop = 0;
     }, 420);
   }
@@ -1636,10 +1890,6 @@ function resetRibbonOnCancel() {
 }
 ribbonThumb.addEventListener("pointerup", resetRibbonOnCancel);
 ribbonThumb.addEventListener("pointercancel", resetRibbonOnCancel);
-
-waxSealBtn.addEventListener("click", (e) => {
-  if (waxBroken) return;
-  waxBroken = true;
 
   const rect = e.currentTarget.getBoundingClientRect();
   playWaxCrackSound();
@@ -1665,7 +1915,7 @@ waxSealBtn.addEventListener("click", (e) => {
 });
 
 /* =========================================================================
-   步驟四：手寫信箋 + 超生動 3D 紅金竹籤筒搖一搖幸運籤
+   步驟四：手寫信箋 + 純晃手機 3D 紅金竹籤筒幸運籤（驚喜籤永不重複）
    ========================================================================= */
 const letterModal = document.getElementById("letterModal");
 const letterFrame = document.getElementById("letterFrame");
@@ -1689,6 +1939,7 @@ const shakeBarFill = document.getElementById("shakeBarFill");
 const shakePercentText = document.getElementById("shakePercentText");
 const enableMotionBtn = document.getElementById("enableMotionBtn");
 const motionActiveBadge = document.getElementById("motionActiveBadge");
+const desktopShakeBtn = document.getElementById("desktopShakeBtn");
 const fortuneCardStyled = document.getElementById("fortuneCardStyled");
 const fortuneLevelBadge = document.getElementById("fortuneLevelBadge");
 const fortuneBadgeText = document.getElementById("fortuneBadgeText");
@@ -1700,9 +1951,33 @@ const warmShowerBtn = document.getElementById("warmShowerBtn");
 let shakeProgress = 0;
 let fortuneDrawn = false;
 let isShootingStick = false;
+let fortuneRevealLockUntil = 0;
 let lastShakeTime = 0;
 let lastAcc = { x: null, y: null, z: null };
 let motionListenerAttached = false;
+let bonusDeck = [];
+
+function getNextUniqueBonusLot(excludeKw) {
+  if (bonusDeck.length === 0) {
+    bonusDeck = BONUS_LOTS.slice();
+    for (let i = bonusDeck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [bonusDeck[i], bonusDeck[j]] = [bonusDeck[j], bonusDeck[i]];
+    }
+    // 確保新洗牌的第一抽（陣列尾端）不會和上一抽相同
+    if (bonusDeck.length > 1 && bonusDeck[bonusDeck.length - 1].kw === excludeKw) {
+      const first = bonusDeck.shift();
+      bonusDeck.push(first);
+    }
+  }
+  const picked = bonusDeck.pop();
+  if (picked.kw === excludeKw && bonusDeck.length > 0) {
+    const alt = bonusDeck.pop();
+    bonusDeck.unshift(picked);
+    return alt;
+  }
+  return picked;
+}
 
 function renderLuckyTags(item, colorName) {
   fortuneLuckyTags.innerHTML = `
@@ -1726,9 +2001,9 @@ function updateShakeUI() {
   }
 
   if (pct === 0) {
-    shakeStatusPill.innerHTML = `<iconify-icon icon="ph:sparkle-fill" width="13" height="13" class="text-amber-500"></iconify-icon><span>搖搖手機或連點竹籤筒，搖出 2027 好運！</span>`;
+    shakeStatusPill.innerHTML = `<iconify-icon icon="mdi:cellphone-vibrate" width="14" height="14" class="text-amber-500"></iconify-icon><span>拿起手機搖一搖，搖出 2027 專屬好運！</span>`;
   } else if (pct < 65) {
-    shakeStatusPill.innerHTML = `<iconify-icon icon="mdi:sheep" width="14" height="14" class="text-amber-600"></iconify-icon><span>叩叩叩！好運能量正在飆升～</span>`;
+    shakeStatusPill.innerHTML = `<iconify-icon icon="mdi:sheep" width="14" height="14" class="text-amber-600"></iconify-icon><span>叩叩叩！繼續搖手機，好運正在飆升～</span>`;
   } else if (pct < 100) {
     shakeStatusPill.innerHTML = `<iconify-icon icon="mdi:star-four-points" width="13" height="13" class="text-rose-500"></iconify-icon><span>再搖一下！好運快掉出來了！</span>`;
   } else {
@@ -1739,6 +2014,8 @@ function updateShakeUI() {
 function performShakeStep(amount = 34) {
   if (!currentFriend || isShootingStick) return;
   if (fortuneDrawn) {
+    if (Date.now() < fortuneRevealLockUntil) return;
+    fortuneRevealLockUntil = Date.now() + 700;
     drawBonusLot();
     return;
   }
@@ -1773,6 +2050,7 @@ function performShakeStep(amount = 34) {
       void fortuneResultBox.offsetWidth;
       fortuneResultBox.classList.add("card-flip-reveal");
       spawnMainSparkBurst(window.innerWidth / 2, window.innerHeight * 0.58, 34, true);
+      fortuneRevealLockUntil = Date.now() + 1800;
       isShootingStick = false;
     }, 680);
   }
@@ -1781,11 +2059,15 @@ function performShakeStep(amount = 34) {
 function drawBonusLot() {
   playBambooRattle();
   if (navigator.vibrate) navigator.vibrate(35);
-  const lot = BONUS_LOTS[Math.floor(Math.random() * BONUS_LOTS.length)];
+
+  const currentKw = fortuneKeyword.textContent.trim();
+  const lot = getNextUniqueBonusLot(currentKw);
+
   fortuneBadgeText.textContent = "2027 隨機小驚喜籤";
   fortuneKeyword.textContent = lot.kw;
   fortuneText.textContent = lot.txt;
   renderLuckyTags(lot.item, lot.color);
+
   fortuneResultBox.classList.remove("card-flip-reveal");
   void fortuneResultBox.offsetWidth;
   fortuneResultBox.classList.add("card-flip-reveal");
@@ -1794,13 +2076,26 @@ function drawBonusLot() {
 
 function handleDeviceMotion(e) {
   if (!letterModal.classList.contains("active")) return;
-  const acc = e.accelerationIncludingGravity || e.acceleration;
-  if (!acc || acc.x === null) return;
+  const now = Date.now();
+  if (now - lastShakeTime < 320) return;
 
+  // 優先使用純加速度（不含重力），反應更輕快靈敏
+  const pureAcc = e.acceleration;
+  if (pureAcc && (pureAcc.x !== null || pureAcc.y !== null || pureAcc.z !== null)) {
+    const mag = Math.hypot(pureAcc.x || 0, pureAcc.y || 0, pureAcc.z || 0);
+    if (mag > 10.5) {
+      lastShakeTime = now;
+      performShakeStep(34);
+      return;
+    }
+  }
+
+  // 備援：含重力加速度差值偵測
+  const acc = e.accelerationIncludingGravity;
+  if (!acc || acc.x === null) return;
   if (lastAcc.x !== null) {
     const delta = Math.abs(acc.x - lastAcc.x) + Math.abs(acc.y - lastAcc.y) + Math.abs(acc.z - lastAcc.z);
-    const now = Date.now();
-    if (delta > 18 && now - lastShakeTime > 360) {
+    if (delta > 15) {
       lastShakeTime = now;
       performShakeStep(34);
     }
@@ -1816,28 +2111,63 @@ function attachMotionListener() {
   motionActiveBadge.classList.remove("hidden");
 }
 
-function setupShakeSupport() {
+function requestMotionPermissionInteractive() {
   if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
+    DeviceMotionEvent.requestPermission()
+      .then((res) => {
+        if (res === "granted") {
+          attachMotionListener();
+          showToast("搖一搖已開啟，快晃晃手機抽籤吧！", "mdi:cellphone-vibrate");
+        } else {
+          showToast("請允許動作感應，才能搖手機抽籤喔", "mdi:cellphone-vibrate");
+        }
+      })
+      .catch(() => {});
+  }
+}
+
+function setupShakeSupport() {
+  const isDesktopOnly = window.matchMedia("(pointer: fine)").matches && navigator.maxTouchPoints === 0;
+  desktopShakeBtn.classList.add("hidden");
+
+  if (isDesktopOnly || typeof DeviceMotionEvent === "undefined") {
+    enableMotionBtn.classList.add("hidden");
+    motionActiveBadge.classList.add("hidden");
+    desktopShakeBtn.classList.remove("hidden");
+    return;
+  }
+
+  if (typeof DeviceMotionEvent.requestPermission === "function") {
     if (!motionListenerAttached) {
       enableMotionBtn.classList.remove("hidden");
       motionActiveBadge.classList.add("hidden");
     } else {
+      enableMotionBtn.classList.add("hidden");
       motionActiveBadge.classList.remove("hidden");
     }
-  } else if (typeof DeviceMotionEvent !== "undefined") {
+  } else {
     attachMotionListener();
   }
 }
 
-enableMotionBtn.addEventListener("click", () => {
-  DeviceMotionEvent.requestPermission()
-    .then((res) => {
-      if (res === "granted") {
-        attachMotionListener();
-        showToast("已啟動搖一搖感應，快搖搖手機抽籤吧！", "mdi:cellphone-vibrate");
-      }
-    })
-    .catch(() => {});
+enableMotionBtn.addEventListener("click", requestMotionPermissionInteractive);
+desktopShakeBtn.addEventListener("click", () => performShakeStep(35));
+
+// 點竹籤筒不會加進度：引導直接搖手機（若為尚未授權的 iPhone 則順便喚出授權）
+shakeTubeBtn.addEventListener("click", () => {
+  if (
+    !motionListenerAttached &&
+    typeof DeviceMotionEvent !== "undefined" &&
+    typeof DeviceMotionEvent.requestPermission === "function"
+  ) {
+    requestMotionPermissionInteractive();
+    return;
+  }
+  bambooCylinderSvg.classList.remove("bamboo-shaking");
+  void bambooCylinderSvg.offsetWidth;
+  bambooCylinderSvg.classList.add("bamboo-shaking");
+  playTone(620, 0.12, 0.22, "triangle");
+  showToast("不用點喔，拿起手機搖一搖就能抽籤！", "mdi:cellphone-vibrate");
 });
 
 function openLetterModal(friend) {
@@ -1869,6 +2199,9 @@ function openLetterModal(friend) {
   shakeProgress = 0;
   fortuneDrawn = false;
   isShootingStick = false;
+  fortuneRevealLockUntil = 0;
+  lastAcc = { x: null, y: null, z: null };
+  bonusDeck = [];
   goldenShootStick.classList.remove("golden-stick-shooting");
   updateShakeUI();
   fortuneTubeBox.classList.remove("hidden");
@@ -1888,7 +2221,6 @@ function openLetterModal(friend) {
 
 document.getElementById("closeLetterBtn").addEventListener("click", () => closeModalSafe(letterModal));
 document.getElementById("backHomeBtn").addEventListener("click", () => closeModalSafe(letterModal));
-shakeTubeBtn.addEventListener("click", () => performShakeStep(35));
 document.getElementById("drawBonusLotBtn").addEventListener("click", drawBonusLot);
 
 warmShowerBtn.addEventListener("click", () => {
