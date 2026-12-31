@@ -1,0 +1,603 @@
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #FFF9EE;
+  color: #4A2E20;
+}
+
+html.modal-open, body.modal-open {
+  overflow: hidden !important;
+}
+
+button {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.font-serif-tc {
+  font-family: 'Noto Serif TC', serif;
+}
+
+.font-handwriting {
+  font-family: 'LXGW WenKai TC', 'Kaiti TC', 'STKaiti', 'DFKai-SB', 'Noto Serif TC', serif;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+.text-pretty {
+  text-wrap: pretty;
+}
+.keep-together {
+  white-space: nowrap;
+  display: inline-block;
+}
+
+iconify-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   1. 開場：黑夜星空 3 秒倒數 + 台北 101 煙火秀（手動進入）
+   ========================================================= */
+#intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: radial-gradient(circle at 50% 35%, #162447 0%, #090F24 60%, #040712 100%);
+  transition: opacity 0.95s ease;
+}
+#intro-screen.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes countPop {
+  0%   { transform: scale(0.45); opacity: 0; filter: blur(8px); }
+  35%  { transform: scale(1.16); opacity: 1; filter: blur(0); }
+  75%  { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.36); opacity: 0; filter: blur(5px); }
+}
+.count-pop {
+  animation: countPop 0.96s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes btnGlow {
+  0%, 100% { box-shadow: 0 0 22px rgba(251, 191, 36, 0.48), 0 8px 24px rgba(244, 114, 182, 0.28); }
+  50%      { box-shadow: 0 0 38px rgba(251, 191, 36, 0.88), 0 10px 30px rgba(244, 114, 182, 0.48); }
+}
+.intro-glow-btn {
+  animation: btnGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes revealUp {
+  0%   { opacity: 0; transform: translateY(18px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.reveal-up {
+  animation: revealUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* =========================================================
+   2. 主世界：暖陽日出天空 -> 海邊願望樹(上) -> 湛藍海面(下) -> 沙灘小羊
+   ========================================================= */
+#mainWorld {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100%;
+  padding-bottom: var(--safe-bottom);
+  background: linear-gradient(180deg,
+    #FFF9EE 0%,
+    #FDECD4 15%,
+    #FBD8BA 28%,
+    #F8D5AE 42%
+  );
+  overflow-x: hidden;
+}
+
+#mainFxCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 50;
+  pointer-events: none;
+}
+
+@keyframes cloudDrift {
+  0%   { transform: translateX(-16px); }
+  50%  { transform: translateX(20px); }
+  100% { transform: translateX(-16px); }
+}
+.soft-cloud {
+  animation: cloudDrift var(--cdur, 18s) ease-in-out infinite;
+}
+
+/* 標題左右四葉草 & 三葉草：嚴格三欄 Grid（44px 1fr 44px） */
+.title-clover-grid {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: 6px;
+  margin: 8px auto 6px;
+  max-width: 520px;
+  padding: 0 10px;
+}
+
+@keyframes cloverCycleLeft {
+  0%   { color: #34D399; filter: drop-shadow(0 2px 8px rgba(52, 211, 153, 0.35)); }
+  25%  { color: #F59E0B; filter: drop-shadow(0 2px 8px rgba(245, 158, 11, 0.35)); }
+  50%  { color: #FB7185; filter: drop-shadow(0 2px 8px rgba(251, 113, 133, 0.35)); }
+  75%  { color: #F97316; filter: drop-shadow(0 2px 8px rgba(249, 115, 22, 0.35)); }
+  100% { color: #10B981; filter: drop-shadow(0 2px 8px rgba(16, 185, 129, 0.35)); }
+}
+@keyframes cloverCycleRight {
+  0%   { color: #F59E0B; filter: drop-shadow(0 2px 8px rgba(245, 158, 11, 0.35)); }
+  25%  { color: #10B981; filter: drop-shadow(0 2px 8px rgba(16, 185, 129, 0.35)); }
+  50%  { color: #F97316; filter: drop-shadow(0 2px 8px rgba(249, 115, 22, 0.35)); }
+  75%  { color: #FB7185; filter: drop-shadow(0 2px 8px rgba(251, 113, 133, 0.35)); }
+  100% { color: #34D399; filter: drop-shadow(0 2px 8px rgba(52, 211, 153, 0.35)); }
+}
+.clover-left-wrap {
+  animation: cloverCycleLeft 9s ease-in-out infinite alternate;
+  transition: transform 0.35s ease;
+}
+.clover-right-wrap {
+  animation: cloverCycleRight 9s ease-in-out infinite alternate;
+  transition: transform 0.35s ease;
+}
+.clover-spin {
+  transform: rotate(360deg) scale(1.26) !important;
+}
+
+@keyframes eqPulse {
+  0%, 100% { height: 4px; }
+  50%      { height: 13px; }
+}
+.eq-bar {
+  width: 2.5px;
+  border-radius: 99px;
+  background: #FDE68A;
+  animation: eqPulse 0.9s ease-in-out infinite;
+}
+
+/* Zone B：海邊暖陽沙灘 & 願望樹（上方第一視覺區） */
+.upper-beach-bg {
+  background: linear-gradient(180deg,
+    rgba(251, 216, 186, 0) 0%,
+    #F7DDB8 10%,
+    #F5D3A3 58%,
+    #EBC28C 88%,
+    #E2BA86 100%
+  );
+}
+
+@keyframes windWisp {
+  0%   { transform: translateX(-25vw) translateY(0px); opacity: 0; }
+  18%  { opacity: 0.6; }
+  82%  { opacity: 0.5; }
+  100% { transform: translateX(115vw) translateY(-10px); opacity: 0; }
+}
+.wind-wisp {
+  position: absolute;
+  pointer-events: none;
+  animation: windWisp var(--wdur, 11s) ease-in-out infinite;
+  animation-delay: var(--wdelay, 0s);
+}
+
+@keyframes leafBreeze {
+  0%   { transform: translate(-12vw, -8px) rotate(0deg); opacity: 0; }
+  15%  { opacity: 0.78; }
+  85%  { opacity: 0.65; }
+  100% { transform: translate(108vw, 88px) rotate(240deg); opacity: 0; }
+}
+.breeze-leaf {
+  position: absolute;
+  pointer-events: none;
+  animation: leafBreeze var(--ldur, 12s) linear infinite;
+  animation-delay: var(--ldelay, 0s);
+}
+
+@keyframes canopySway {
+  0%, 100% { transform: rotate(-1.1deg) scaleX(1); }
+  50%      { transform: rotate(1.5deg) scaleX(1.015); }
+}
+.tree-canopy-sway {
+  transform-origin: 50% 95%;
+  animation: canopySway 6.2s ease-in-out infinite;
+}
+
+@keyframes hangingSway {
+  0%   { transform: rotate(-3.8deg); }
+  50%  { transform: rotate(4.2deg); }
+  100% { transform: rotate(-3.8deg); }
+}
+.tree-hanging-gift {
+  transform-origin: top center;
+  animation: hangingSway var(--sway-dur, 4.2s) ease-in-out infinite;
+  animation-delay: var(--sway-delay, 0s);
+}
+
+@keyframes naturalGust {
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(10deg); }
+  55%  { transform: rotate(-7deg); }
+  80%  { transform: rotate(4deg); }
+  100% { transform: rotate(0deg); }
+}
+.tree-hanging-gift.gusting {
+  animation: naturalGust 1.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes gentleBounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(4px); }
+}
+.gentle-bounce {
+  animation: gentleBounce 2.2s ease-in-out infinite;
+}
+
+/* Zone C：柔白浪花 -> 真實湛藍閃耀海面（下方區，黃文澔專屬） */
+.natural-ocean-bg {
+  background: linear-gradient(180deg,
+    #C8EAE4 0%,
+    #76D2D4 12%,
+    #32A6C4 34%,
+    #2284B0 64%,
+    #1B6B99 88%,
+    #267DA6 100%
+  );
+}
+
+@keyframes tideWashSoft {
+  0%, 100% { transform: translateY(0px) scaleY(1); opacity: 0.78; }
+  50%      { transform: translateY(6px) scaleY(1.08); opacity: 0.95; }
+}
+.tide-wash-soft {
+  animation: tideWashSoft 5.4s ease-in-out infinite;
+}
+
+@keyframes boatBuoyancy {
+  0%   { transform: translate(0px, 0px) rotate(-2.4deg); }
+  28%  { transform: translate(5px, -8px) rotate(1.8deg); }
+  55%  { transform: translate(-2px, -2px) rotate(2.6deg); }
+  82%  { transform: translate(-6px, -7px) rotate(-1.8deg); }
+  100% { transform: translate(0px, 0px) rotate(-2.4deg); }
+}
+.ocean-boat-gift {
+  animation: boatBuoyancy 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes autoWakeRipple {
+  0%   { transform: translate(-50%, -50%) scale(0.75); opacity: 0.68; }
+  100% { transform: translate(-50%, -50%) scale(1.78); opacity: 0; }
+}
+.boat-wake-ring {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 92px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.6px solid rgba(255, 255, 255, 0.82);
+  pointer-events: none;
+  animation: autoWakeRipple 3.6s ease-out infinite;
+}
+
+/* Zone D：溫暖沙洲頁尾 + 2027 羊年小羊 */
+.pier-footer-bg {
+  background: linear-gradient(180deg,
+    #E4C69B 0%,
+    #F2D6AC 24%,
+    #F6D8A8 70%,
+    #EFC488 100%
+  );
+}
+
+@keyframes sheepHop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40%      { transform: translateY(-12px) scale(1.06); }
+  70%      { transform: translateY(-3px) scale(0.97); }
+}
+.sheep-hop {
+  animation: sheepHop 0.6s ease;
+}
+
+@keyframes lanternRise {
+  0%   { transform: translateY(0) translateX(0) scale(0.85); opacity: 0; }
+  12%  { opacity: 1; }
+  50%  { transform: translateY(-48vh) translateX(14px) scale(1); opacity: 0.95; }
+  100% { transform: translateY(-96vh) translateX(-10px) scale(0.7); opacity: 0; }
+}
+.sky-lantern {
+  position: fixed;
+  bottom: 85px;
+  z-index: 55;
+  pointer-events: none;
+  animation: lanternRise 11.5s ease-out forwards;
+}
+
+/* =========================================================
+   3. 彈窗系統：display:block + overflow-y:auto，永遠從最頂端打開
+   ========================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(20, 12, 8, 0.62);
+  backdrop-filter: blur(5px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: none;
+  padding: 18px 12px 64px;
+}
+.modal-backdrop.active {
+  display: block;
+}
+.modal-card-center {
+  margin: 0 auto;
+  max-width: 500px;
+  width: 100%;
+}
+
+@keyframes shakeError {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-7px); }
+  40%, 80% { transform: translateX(7px); }
+}
+.shake-error {
+  animation: shakeError 0.38s ease;
+}
+
+@keyframes shimmerArrow {
+  0%, 100% { opacity: 0.45; transform: translateX(0); }
+  50%      { opacity: 1; transform: translateX(5px); }
+}
+.shimmer-arrow {
+  animation: shimmerArrow 1.5s ease-in-out infinite;
+}
+
+/* 3D 火漆印章信封 */
+.envelope-3d-scene {
+  perspective: 900px;
+}
+.envelope-body {
+  position: relative;
+  width: 248px;
+  height: 162px;
+  margin: 0 auto;
+  border-radius: 14px;
+  background: linear-gradient(155deg, #FCF7EC 0%, #F5EBDA 55%, #EDE0C8 100%);
+  box-shadow: 0 14px 32px rgba(74, 46, 32, 0.2), inset 0 0 0 1.5px rgba(212, 175, 55, 0.38);
+  overflow: visible;
+}
+.envelope-letter-peek {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 14px;
+  height: 132px;
+  border-radius: 10px;
+  background: #FFFDF9;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.envelope-body.opened .envelope-letter-peek {
+  transform: translateY(-68px) scale(1.03);
+}
+.envelope-front-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 98px;
+  z-index: 6;
+  transform-origin: top center;
+  transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: drop-shadow(0 5px 8px rgba(74, 46, 32, 0.16));
+}
+.envelope-body.opened .envelope-flap {
+  transform: rotateX(178deg);
+  z-index: 1;
+}
+
+.wax-seal-btn {
+  position: absolute;
+  left: 50%;
+  top: 76px;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  width: 78px;
+  height: 78px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  filter: drop-shadow(0 6px 8px rgba(42, 18, 12, 0.42));
+  transition: transform 0.2s ease;
+}
+.wax-seal-btn:active {
+  transform: translate(-50%, -50%) scale(0.95);
+}
+.wax-half {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+  transform-origin: 50px 50px;
+}
+.wax-seal-btn.cracking .wax-crack-lines {
+  opacity: 1 !important;
+}
+.wax-seal-btn.split .wax-half-left {
+  transform: translate(-28px, 24px) rotate(-32deg);
+  opacity: 0;
+}
+.wax-seal-btn.split .wax-half-right {
+  transform: translate(28px, 24px) rotate(32deg);
+  opacity: 0;
+}
+
+/* 手寫復古信紙樣式 */
+.letter-paper {
+  position: relative;
+  background-color: #FFFDF8;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(196, 154, 108, 0.16) 32px
+  );
+  background-position: 0 12px;
+}
+.letter-body {
+  color: #42271B;
+  font-size: 16.5px;
+  line-height: 32px;
+  letter-spacing: 0.03em;
+  text-wrap: pretty;
+  word-break: break-word;
+}
+.letter-para {
+  margin: 0 0 8px 0;
+  text-wrap: pretty;
+}
+
+/* =========================================================
+   4. 超生動活潑 3D 紅金竹籤筒與幸運籤動畫
+   ========================================================= */
+@keyframes tubeIdleBob {
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50%      { transform: translateY(-5px) rotate(2deg); }
+}
+.bamboo-idle {
+  transform-origin: bottom center;
+  animation: tubeIdleBob 3s ease-in-out infinite;
+}
+
+@keyframes stickPeekIdle {
+  0%, 100% { transform: translateY(0px) rotate(var(--r, 0deg)); }
+  50%      { transform: translateY(-5px) rotate(calc(var(--r, 0deg) + 2deg)); }
+}
+.fortune-stick {
+  transform-origin: bottom center;
+  animation: stickPeekIdle var(--dur, 2.4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes naughtyStickPeek {
+  0%, 60%, 100% { transform: translateY(0px) rotate(3deg); }
+  75%           { transform: translateY(-14px) rotate(6deg); }
+  88%           { transform: translateY(-3px) rotate(1deg); }
+}
+.naughty-stick {
+  transform-origin: bottom center;
+  animation: naughtyStickPeek 3.4s ease-in-out infinite;
+}
+
+@keyframes bambooCylinderShake {
+  0%   { transform: rotate(0deg) translateY(0); }
+  18%  { transform: rotate(-18deg) translateY(-8px); }
+  38%  { transform: rotate(16deg) translateY(-10px); }
+  58%  { transform: rotate(-12deg) translateY(-6px); }
+  78%  { transform: rotate(10deg) translateY(-2px); }
+  100% { transform: rotate(0deg) translateY(0); }
+}
+.bamboo-shaking {
+  animation: bambooCylinderShake 0.44s cubic-bezier(0.36, 0.07, 0.19, 0.97) !important;
+}
+
+@keyframes stickJumpWild {
+  0%, 100% { transform: translateY(0px) rotate(var(--r, 0deg)); }
+  35%      { transform: translateY(-20px) rotate(calc(var(--r, 0deg) - 6deg)); }
+  70%      { transform: translateY(-7px) rotate(calc(var(--r, 0deg) + 5deg)); }
+}
+.bamboo-shaking .fortune-stick,
+.bamboo-shaking .naughty-stick {
+  animation: stickJumpWild 0.42s ease-out !important;
+}
+
+@keyframes goldenStickShoot {
+  0%   { transform: translateY(22px) scale(0.88); opacity: 0; }
+  22%  { opacity: 1; }
+  75%  { transform: translateY(-56px) scale(1.16); opacity: 1; }
+  100% { transform: translateY(-72px) scale(1.08); opacity: 0; }
+}
+.golden-stick-shooting {
+  animation: goldenStickShoot 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes sheepRunBounce {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50%      { transform: translateY(-4px) rotate(5deg); }
+}
+.running-sheep-icon {
+  animation: sheepRunBounce 0.62s ease-in-out infinite;
+}
+
+@keyframes twinkleStar {
+  0%, 100% { transform: scale(0.82) rotate(0deg); opacity: 0.45; }
+  50%      { transform: scale(1.25) rotate(20deg); opacity: 1; }
+}
+.twinkle-star {
+  animation: twinkleStar var(--tdur, 2.2s) ease-in-out infinite;
+  animation-delay: var(--tdelay, 0s);
+}
+
+@keyframes cardFlipReveal {
+  0%   { transform: perspective(700px) rotateY(-80deg) scale(0.82); opacity: 0; }
+  65%  { transform: perspective(700px) rotateY(8deg) scale(1.04); opacity: 1; }
+  100% { transform: perspective(700px) rotateY(0deg) scale(1); opacity: 1; }
+}
+.card-flip-reveal {
+  animation: cardFlipReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes rainDrop {
+  0%   { transform: translateY(-24px) rotate(0deg); opacity: 0; }
+  15%  { opacity: 1; }
+  100% { transform: translateY(100vh) rotate(320deg); opacity: 0; }
+}
+.blessing-particle {
+  position: fixed;
+  top: 0;
+  z-index: 1200;
+  pointer-events: none;
+  animation: rainDrop var(--dur, 4s) linear forwards;
+}
