@@ -1,5 +1,5 @@
 /* =========================================================================
-   【頂部設定區】正式版已設為 false（隱藏「直接試開」按鈕）
+   【頂部設定區】正式傳給朋友前，記得把 DEMO_MODE 改回 false（隱藏「直接試開」按鈕）
    ========================================================================= */
 const DEMO_MODE = true;
 const MY_BIRTHDAY = 20050812;
@@ -42,7 +42,7 @@ const FRIENDS_DATA = [
 這些話是不是應該在生日的時候告訴妳的呢～
 不過，也許妳知道，只不過我們很多事情都只是感受，從來沒有說出來過。
 我想和妳簽下無期合約，我想和妳擁有很多個下次見，我想和妳做很多我們一口一嘴說著以後長大要做的事。
-如果對象是白婕如的話，去哪裡、做什麼、天氣好不好，好像都不是最重要的，因為是和妳一起去的，所以這份回憶就足夠美好了。
+如果對象是白婕如的話，去哪裡、做什麼、天氣好不好，好像都不是重要的，因為是和妳一起去的，所以這份回憶就足夠美好了。
 親愛的白婕如～ 2027新年快樂🫶🏻
 再和我簽下這一年的好朋友約定叭❣️
 今年是我們都要長大的一年，希望長大之後，仍然是在空閒時問一句：要不要見面？
@@ -1995,6 +1995,44 @@ let lastAcc = { x: null, y: null, z: null };
 let motionListenerAttached = false;
 let bonusDeck = [];
 
+let bambooShakeResetTimer = null;
+let bambooShakeRaf = null;
+let goldenStickRaf = null;
+let cardFlipRaf = null;
+let fortuneRevealTimer = null;
+
+// SVG 專用安全動畫重播器（解決第二次與切換朋友後沒有搖晃動畫的問題）
+function triggerBambooShakeAnim() {
+  clearTimeout(bambooShakeResetTimer);
+  cancelAnimationFrame(bambooShakeRaf);
+  bambooCylinderSvg.classList.remove("bamboo-shaking");
+  void bambooCylinderSvg.getBoundingClientRect();
+  bambooShakeRaf = requestAnimationFrame(() => {
+    bambooCylinderSvg.classList.add("bamboo-shaking");
+    bambooShakeResetTimer = setTimeout(() => {
+      bambooCylinderSvg.classList.remove("bamboo-shaking");
+    }, 460);
+  });
+}
+
+function triggerGoldenStickAnim() {
+  cancelAnimationFrame(goldenStickRaf);
+  goldenShootStick.classList.remove("golden-stick-shooting");
+  void goldenShootStick.getBoundingClientRect();
+  goldenStickRaf = requestAnimationFrame(() => {
+    goldenShootStick.classList.add("golden-stick-shooting");
+  });
+}
+
+function triggerCardFlipAnim() {
+  cancelAnimationFrame(cardFlipRaf);
+  fortuneResultBox.classList.remove("card-flip-reveal");
+  void fortuneResultBox.getBoundingClientRect();
+  cardFlipRaf = requestAnimationFrame(() => {
+    fortuneResultBox.classList.add("card-flip-reveal");
+  });
+}
+
 function getNextUniqueBonusLot(excludeKw) {
   if (bonusDeck.length === 0) {
     bonusDeck = BONUS_LOTS.slice();
@@ -2060,9 +2098,7 @@ function performShakeStep(amount = 34) {
   playBambooRattle();
   if (navigator.vibrate) navigator.vibrate([35, 25, 45]);
 
-  bambooCylinderSvg.classList.remove("bamboo-shaking");
-  void bambooCylinderSvg.offsetWidth;
-  bambooCylinderSvg.classList.add("bamboo-shaking");
+  triggerBambooShakeAnim();
 
   const rect = shakeTubeBtn.getBoundingClientRect();
   spawnMainSparkBurst(rect.left + rect.width / 2, rect.top + 26, 16, true);
@@ -2074,18 +2110,15 @@ function performShakeStep(amount = 34) {
     isShootingStick = true;
     fortuneDrawn = true;
 
-    goldenShootStick.classList.remove("golden-stick-shooting");
-    void goldenShootStick.offsetWidth;
-    goldenShootStick.classList.add("golden-stick-shooting");
+    triggerGoldenStickAnim();
 
-    setTimeout(() => {
+    clearTimeout(fortuneRevealTimer);
+    fortuneRevealTimer = setTimeout(() => {
       playArpeggio([659.25, 783.99, 1046.5, 1318.5], 65, 0.42);
       if (navigator.vibrate) navigator.vibrate([50, 40, 80]);
       fortuneTubeBox.classList.add("hidden");
       fortuneResultBox.classList.remove("hidden");
-      fortuneResultBox.classList.remove("card-flip-reveal");
-      void fortuneResultBox.offsetWidth;
-      fortuneResultBox.classList.add("card-flip-reveal");
+      triggerCardFlipAnim();
       spawnMainSparkBurst(window.innerWidth / 2, window.innerHeight * 0.58, 34, true);
       fortuneRevealLockUntil = Date.now() + 1800;
       isShootingStick = false;
@@ -2105,9 +2138,7 @@ function drawBonusLot() {
   fortuneText.textContent = lot.txt;
   renderLuckyTags(lot.item, lot.color);
 
-  fortuneResultBox.classList.remove("card-flip-reveal");
-  void fortuneResultBox.offsetWidth;
-  fortuneResultBox.classList.add("card-flip-reveal");
+  triggerCardFlipAnim();
   spawnMainSparkBurst(window.innerWidth / 2, window.innerHeight * 0.58, 22, true);
 }
 
@@ -2197,9 +2228,7 @@ shakeTubeBtn.addEventListener("click", () => {
     requestMotionPermissionInteractive();
     return;
   }
-  bambooCylinderSvg.classList.remove("bamboo-shaking");
-  void bambooCylinderSvg.offsetWidth;
-  bambooCylinderSvg.classList.add("bamboo-shaking");
+  triggerBambooShakeAnim();
   playTone(620, 0.12, 0.22, "triangle");
   showToast("不用點喔，拿起手機搖一搖就能抽籤！", "mdi:cellphone-vibrate");
 });
@@ -2230,13 +2259,21 @@ function openLetterModal(friend) {
 
   letterBody.innerHTML = formatLetterHTML(friend.letter);
 
+  clearTimeout(bambooShakeResetTimer);
+  clearTimeout(fortuneRevealTimer);
+  cancelAnimationFrame(bambooShakeRaf);
+  cancelAnimationFrame(goldenStickRaf);
+  cancelAnimationFrame(cardFlipRaf);
+
   shakeProgress = 0;
   fortuneDrawn = false;
   isShootingStick = false;
   fortuneRevealLockUntil = 0;
   lastAcc = { x: null, y: null, z: null };
   bonusDeck = [];
+  bambooCylinderSvg.classList.remove("bamboo-shaking");
   goldenShootStick.classList.remove("golden-stick-shooting");
+  fortuneResultBox.classList.remove("card-flip-reveal");
   updateShakeUI();
   fortuneTubeBox.classList.remove("hidden");
   fortuneResultBox.classList.add("hidden");
@@ -2253,8 +2290,19 @@ function openLetterModal(friend) {
   setupShakeSupport();
 }
 
-document.getElementById("closeLetterBtn").addEventListener("click", () => closeModalSafe(letterModal));
-document.getElementById("backHomeBtn").addEventListener("click", () => closeModalSafe(letterModal));
+function closeLetterModalClean() {
+  clearTimeout(bambooShakeResetTimer);
+  clearTimeout(fortuneRevealTimer);
+  cancelAnimationFrame(bambooShakeRaf);
+  cancelAnimationFrame(goldenStickRaf);
+  cancelAnimationFrame(cardFlipRaf);
+  bambooCylinderSvg.classList.remove("bamboo-shaking");
+  goldenShootStick.classList.remove("golden-stick-shooting");
+  closeModalSafe(letterModal);
+}
+
+document.getElementById("closeLetterBtn").addEventListener("click", closeLetterModalClean);
+document.getElementById("backHomeBtn").addEventListener("click", closeLetterModalClean);
 document.getElementById("drawBonusLotBtn").addEventListener("click", drawBonusLot);
 
 warmShowerBtn.addEventListener("click", () => {
